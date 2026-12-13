@@ -1,0 +1,42 @@
+// Small building blocks shared by the inner pages.
+import { wa, btn } from "./layout.mjs";
+
+export const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+
+export const pageHero = ({ label, h1, lead, ctaLang, ctaKey = "default", ctaText }) => `
+<section class="page-hero">
+  <div class="wrap reveal">
+    ${label ? `<p class="label${label.accent ? " accent" : ""}">${label.text || label}</p>` : ""}
+    <h1>${h1}</h1>
+    ${lead ? `<p class="lead">${lead}</p>` : ""}
+    ${ctaLang ? `<div class="hero-actions" data-hero-cta>${btn(wa(ctaLang, ctaKey), ctaText)}</div>` : ""}
+  </div>
+</section>`;
+
+// A ruled ledger of items: [title, text]
+export const ledger = (items, { numerals = true } = {}) => `
+<ol class="ledger">
+  ${items.map((it, i) => `<li class="reveal">${numerals ? `<span class="numeral">${ROMAN[i]}</span>` : ""}<div><h3>${it[0]}</h3>${it[1] ? `<p>${it[1]}</p>` : ""}${it[2] || ""}</div></li>`).join("")}
+</ol>`;
+
+export const bullets = (items) => `<ul class="plain-list">${items.map((x) => `<li>${x}</li>`).join("")}</ul>`;
+
+export const section = ({ id, title, intro, body, dark = false, soft = false, narrow = false }) => `
+<section class="section${dark ? " dark" : ""}${soft ? " soft" : ""}"${id ? ` id="${id}"` : ""}>
+  <div class="wrap${narrow ? " narrow" : ""}">
+    ${title ? `<h2 class="reveal section-title">${title}</h2>` : ""}
+    ${intro ? `<p class="lead reveal">${intro}</p>` : ""}
+    ${body || ""}
+  </div>
+</section>`;
+
+export const ctaBand = ({ lang, key = "default", title, text, button }) => `
+<section class="section dark closing" data-closing>
+  <div class="wrap reveal">
+    <h2>${title}</h2>
+    ${text ? `<p class="lead">${text}</p>` : ""}
+    ${btn(wa(lang, key), button)}
+  </div>
+</section>`;
+
+export const confirm = (txt = "CONFIRM") => `<span class="confirm">${txt}</span>`;

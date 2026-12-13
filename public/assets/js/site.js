@@ -1,0 +1,108 @@
+(function () {
+  "use strict";
+  var doc = document.documentElement;
+  doc.classList.add("js");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Mobile menu
+  var btn = document.querySelector(".menu-btn");
+  var menu = document.getElementById("mobile-menu");
+  if (btn && menu) {
+    var setOpen = function (open) {
+      doc.classList.toggle("menu-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+      menu.setAttribute("aria-hidden", String(!open));
+      menu.inert = !open;
+      document.body.style.overflow = open ? "hidden" : "";
+    };
+    menu.inert = true;
+    btn.addEventListener("click", function () { setOpen(!doc.classList.contains("menu-open")); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+    menu.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+  }
+
+  // Scroll reveals (IntersectionObserver, no scroll listeners)
+  var els = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    els.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -10% 0px" });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  // Lot-tracking demo (fake data, labelled "demo")
+  var demo = document.querySelector("[data-demo]");
+  if (demo) {
+    var data = JSON.parse(demo.querySelector("script[type='application/json']").textContent);
+    var buttons = demo.querySelectorAll(".lot-btn");
+    var detail = demo.querySelector(".lot-detail");
+    var labels = data.labels;
+    var render = function (i) {
+      var lot = data.lots[i];
+      buttons.forEach(function (b, j) {
+        b.setAttribute("aria-selected", String(i === j));
+        b.tabIndex = i === j ? 0 : -1;
+      });
+      var steps = lot.steps.map(function (s, k) {
+        var cls = k < lot.at ? "done" : k === lot.at ? "now" : "";
+        return '<li class="' + cls + '"><time>' + (s[1] || "—") + "</time>" + s[0] + "</li>";
+      }).join("");
+      detail.innerHTML =
+        '<h3>' + lot.id + "</h3>" +
+        '<p style="margin:0">' + lot.product + "</p>" +
+        '<dl class="lot-facts">' +
+        '<div class="fact"><dt>' + labels.origin + "</dt><dd>" + lot.origin + "</dd></div>" +
+        '<div class="fact"><dt>' + labels.units + "</dt><dd>" + lot.units + "</dd></div>" +
+        '<div class="fact"><dt>' + labels.dest + "</dt><dd>" + lot.dest + "</dd></div>" +
+        "</dl>" +
+        '<ol class="timeline">' + steps + "</ol>";
+      if (!reduce) { detail.removeAttribute("data-anim"); void detail.offsetWidth; detail.setAttribute("data-anim", ""); }
+    };
+    buttons.forEach(function (b, i) {
+      b.addEventListener("click", function () { render(i); });
+      b.addEventListener("keydown", function (e) {
+        var n = buttons.length, k = null;
+        if (e.key === "ArrowDown" || e.key === "ArrowRight") k = (i + 1) % n;
+        if (e.key === "ArrowUp" || e.key === "ArrowLeft") k = (i - 1 + n) % n;
+        if (k !== null) { e.preventDefault(); buttons[k].focus(); render(k); }
+      });
+    });
+    render(0);
+  }
+
+  // Sticky WhatsApp (mobile): only after the hero button scrolls away, hidden at the closing CTA and footer.
+  var sticky = document.querySelector(".wa-sticky");
+  if (sticky && "IntersectionObserver" in window) {
+    var heroCta = document.querySelector("[data-hero-cta]");
+    var ends = document.querySelectorAll("[data-closing], .site-footer");
+    var heroVisible = !!heroCta, endVisible = 0;
+    var update = function () { sticky.classList.toggle("show", !heroVisible && endVisible === 0); };
+    if (heroCta) new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; update(); }).observe(heroCta);
+    var endIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { endVisible += e.isIntersecting ? 1 : (e.target._seen ? -1 : 0); e.target._seen = e.isIntersecting; });
+      endVisible = Math.max(0, endVisible); update();
+    });
+    ends.forEach(function (el) { endIo.observe(el); });
+    update();
+  } else if (sticky) { sticky.classList.add("show"); }
+
+  // 3D ring: only on capable devices, never with reduced motion or data saver.
+  var host = document.querySelector("[data-ring3d]");
+  if (host && !reduce) {
+    var conn = navigator.connection || {};
+    var weak = conn.saveData || /2g/.test(conn.effectiveType || "") ||
+      (navigator.deviceMemory && navigator.deviceMemory < 4) ||
+      (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4);
+    if (!weak) {
+      var load = function () {
+        import("/assets/js/ring3d.js").then(function (m) { m.mountRing(host); }).catch(function () {});
+      };
+      if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 2500 });
+      else setTimeout(load, 1200);
+    }
+  }
+})();
