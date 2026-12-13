@@ -3,15 +3,18 @@ import { wa, btn } from "./layout.mjs";
 
 export const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
-export const pageHero = ({ label, h1, lead, ctaLang, ctaKey = "default", ctaText }) => `
-<section class="page-hero">
-  <div class="wrap reveal">
-    ${label ? `<p class="label${label.accent ? " accent" : ""}">${label.text || label}</p>` : ""}
+export const pageHero = ({ label, h1, lead, ctaLang, ctaKey = "default", ctaText, art }) => {
+  const text = `${label ? `<p class="label${label.accent ? " accent" : ""}">${label.text || label}</p>` : ""}
     <h1>${h1}</h1>
     ${lead ? `<p class="lead">${lead}</p>` : ""}
-    ${ctaLang ? `<div class="hero-actions" data-hero-cta>${btn(wa(ctaLang, ctaKey), ctaText)}</div>` : ""}
+    ${ctaLang ? `<div class="hero-actions" data-hero-cta>${btn(wa(ctaLang, ctaKey), ctaText)}</div>` : ""}`;
+  return `
+<section class="page-hero${art ? " has-art" : ""}">
+  <div class="wrap${art ? " page-hero-grid" : ""} reveal">
+    ${art ? `<div>${text}</div>${art}` : text}
   </div>
 </section>`;
+};
 
 // A ruled ledger of items: [title, text]
 export const ledger = (items, { numerals = true } = {}) => `

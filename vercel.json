@@ -4,6 +4,26 @@
   "cleanUrls": false,
   "trailingSlash": true,
   "headers": [
-    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }] }
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/master-graphics/",
+      "destination": "/casos/#diseno",
+      "permanent": true
+    },
+    {
+      "source": "/en/master-graphics/",
+      "destination": "/en/cases/#diseno",
+      "permanent": true
+    }
   ]
 }

@@ -11,13 +11,13 @@ export const MSG = {
     default: "Hola, quiero cotizar un sistema para mi empresa.",
     seafood: "Hola, tengo una empresa pesquera y quiero cotizar un sistema.",
     robot: "Hola, quiero saber más del robot clasificador.",
-    mg: "Hola, quiero cotizar diseño y marketing para mi empresa.",
+    design: "Hola, quiero cotizar diseño de marca y sitio web para mi empresa.",
   },
   en: {
     default: "Hi, I'd like a quote for a system for my company.",
     seafood: "Hi, I run a seafood company and I'd like a quote for a system.",
     robot: "Hi, I'd like to know more about the sorting robot.",
-    mg: "Hi, I'd like a quote for design and marketing for my company.",
+    design: "Hi, I'd like a quote for brand design and a website for my company.",
   },
 };
 
@@ -32,15 +32,14 @@ export const ROUTES = {
   seafood: { es: "/pesqueras/", en: "/en/seafood/" },
   process: { es: "/como-trabajamos/", en: "/en/how-we-work/" },
   robot: { es: "/robot-clasificador/", en: "/en/sorting-robot/" },
-  mg: { es: "/master-graphics/", en: "/en/master-graphics/" },
   about: { es: "/nosotros/", en: "/en/about/" },
   contact: { es: "/contacto/", en: "/en/contact/" },
   privacy: { es: "/aviso-de-privacidad/", en: "/en/privacy/" },
 };
 
 const NAV = {
-  es: [["solutions", "Soluciones"], ["cases", "Casos"], ["seafood", "Pesqueras"], ["robot", "Robot"], ["mg", "Master Graphics"], ["about", "Nosotros"], ["contact", "Contacto"]],
-  en: [["solutions", "Solutions"], ["cases", "Cases"], ["seafood", "Seafood"], ["robot", "Robot"], ["mg", "Master Graphics"], ["about", "About"], ["contact", "Contact"]],
+  es: [["solutions", "Soluciones"], ["cases", "Casos"], ["seafood", "Pesqueras"], ["robot", "Robot"], ["about", "Nosotros"], ["contact", "Contacto"]],
+  en: [["solutions", "Solutions"], ["cases", "Cases"], ["seafood", "Seafood"], ["robot", "Robot"], ["about", "About"], ["contact", "Contact"]],
 };
 
 const T = {
@@ -52,7 +51,6 @@ const T = {
     pages: "Páginas", contact: "Contacto", social: "Redes",
     privacy: "Aviso de privacidad",
     terms: "La información de este sitio es general. Cada proyecto se define por escrito en su propuesta.",
-    mgLine: "Master Graphics es una línea de servicio de BSS.",
     sticky: "WhatsApp",
   },
   en: {
@@ -63,7 +61,6 @@ const T = {
     pages: "Pages", contact: "Contact", social: "Social",
     privacy: "Privacy notice",
     terms: "The information on this site is general. Every project is defined in writing in its proposal.",
-    mgLine: "Master Graphics is a BSS service line.",
     sticky: "WhatsApp",
   },
 };
@@ -193,7 +190,7 @@ ${body}
       </div>
     </div>
     <div class="foot-legal">
-      <p>© 2026 Better Software Solutions S.A. de C.V. ${t.mgLine}</p>
+      <p>© 2026 Better Software Solutions S.A. de C.V.</p>
       <p>${t.terms}</p>
       <p><a href="${ROUTES.privacy[lang]}">${t.privacy}</a></p>
     </div>

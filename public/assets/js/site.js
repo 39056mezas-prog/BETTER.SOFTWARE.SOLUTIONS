@@ -106,3 +106,91 @@
     }
   }
 })();
+
+
+/* Centered looping carousel: selected site full size, neighbours scaled and angled inward (concave). Drag, arrows, dots, keys. */
+(function () {
+  "use strict";
+  var secs = document.querySelectorAll("[data-sites]");
+  if (!secs.length) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.documentElement.classList.add("sites-js");
+  secs.forEach(function (sec) {
+    var stage = sec.querySelector(".sites-stage"), ring = sec.querySelector(".sites-ring");
+    var items = [].slice.call(ring.children), n = items.length;
+    var dots = [].slice.call(sec.querySelectorAll(".dot"));
+    var nameEl = sec.querySelector("[data-active-name]"), domEl = sec.querySelector("[data-active-domain]");
+    var linkEl = sec.querySelector("[data-active-link]"), goEl = sec.querySelector("[data-go-label]"), countEl = sec.querySelector("[data-count]");
+    var SCALE = 0.8, STEP = 0.74, ANG = 26;     // scale per step out, spacing in panel widths, inward angle
+    var cur = 0, target = 0, raf = 0, shown = -1;
+    var mod = function (a) { return ((a % n) + n) % n; };
+    function layout() {
+      var w = items[0].offsetWidth, best = 1e9, act = 0;
+      for (var i = 0; i < n; i++) {
+        var d = i - cur; d = d - n * Math.round(d / n);          // shortest loop distance
+        var ad = Math.abs(d), s = Math.pow(SCALE, ad);
+        var x = Math.sign(d) * w * STEP * (ad <= 1 ? ad : 1 + (ad - 1) * 0.62) * (1 - 0.05 * Math.min(ad, 2));
+        var o = ad <= 1.6 ? 1 : Math.max(0, 1 - (ad - 1.6) / 0.6);
+        var li = items[i];
+        li.style.transform = "translate3d(" + x.toFixed(1) + "px,0," + (-ad * 90).toFixed(1) + "px) rotateY(" + (-d * ANG).toFixed(2) + "deg) scale(" + s.toFixed(3) + ")";
+        li.style.opacity = o.toFixed(2);
+        li.style.zIndex = String(100 - Math.round(ad * 10));
+        li.style.visibility = o < 0.02 ? "hidden" : "visible";
+        if (ad < best) { best = ad; act = i; }
+      }
+      if (act !== shown) {
+        shown = act;
+        items.forEach(function (li, i) {
+          var a = li.querySelector("a.site-panel");
+          if (a) a.tabIndex = i === act ? 0 : -1;
+          li.setAttribute("aria-current", String(i === act));
+        });
+        dots.forEach(function (b, i) { b.setAttribute("aria-current", String(i === act)); });
+        var u = items[act].getAttribute("data-url");
+        nameEl.textContent = items[act].getAttribute("data-name");
+        domEl.textContent = items[act].getAttribute("data-domain");
+        countEl.textContent = (act + 1) + " / " + n;
+        if (u) { linkEl.href = u; linkEl.removeAttribute("aria-disabled"); linkEl.removeAttribute("tabindex"); goEl.textContent = linkEl.getAttribute("data-open") || goEl.textContent; }
+        else { linkEl.removeAttribute("href"); linkEl.setAttribute("aria-disabled", "true"); linkEl.tabIndex = -1; goEl.textContent = linkEl.getAttribute("data-soon"); }
+      }
+    }
+    function tick() {
+      var diff = target - cur;
+      if (reduce || Math.abs(diff) < 0.001) { cur = target; layout(); raf = 0; return; }
+      cur += diff * 0.16; layout(); raf = requestAnimationFrame(tick);
+    }
+    function go(i) { target = i; if (!raf) raf = requestAnimationFrame(tick); }
+    function next(k) { go(Math.round(target) + k); }
+    linkEl.setAttribute("data-open", goEl.textContent);
+    sec.querySelector("[data-prev]").addEventListener("click", function () { next(-1); });
+    sec.querySelector("[data-next]").addEventListener("click", function () { next(1); });
+    dots.forEach(function (b, i) { b.addEventListener("click", function () { var d = i - mod(Math.round(target)); d = d - n * Math.round(d / n); next(d); }); });
+    stage.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); next(-1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); next(1); }
+    });
+    // Drag / swipe. Click selects a side panel; click on the centre panel follows its link.
+    var sx = 0, st = 0, drag = false, moved = 0, startedOn = null;
+    stage.addEventListener("pointerdown", function (e) {
+      if (e.target.closest(".nav")) return;
+      drag = true; moved = 0; sx = e.clientX; st = target; startedOn = e.target.closest("li");
+      stage.setPointerCapture(e.pointerId);
+    });
+    stage.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      var dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx));
+      target = st - dx / (items[0].offsetWidth * STEP); if (!raf) raf = requestAnimationFrame(tick);
+    });
+    function end(e) {
+      if (!drag) return; drag = false;
+      if (moved < 6 && startedOn) {
+        var i = items.indexOf(startedOn);
+        if (i === shown) { var a = startedOn.querySelector("a.site-panel"); if (a) window.open(a.href, "_blank", "noopener"); }
+        else { var d = i - mod(Math.round(target)); d = d - n * Math.round(d / n); next(d); }
+      } else go(Math.round(target));
+    }
+    stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
+    window.addEventListener("resize", layout);
+    layout();
+  });
+})();

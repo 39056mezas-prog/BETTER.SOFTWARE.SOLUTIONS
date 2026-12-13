@@ -1,43 +1,36 @@
 # BSS website (bettersoftwaresolutions.org)
 
-Static, bilingual (ES/EN) site for Better Software Solutions S.A. de C.V. No framework, no runtime dependencies.
+Static site, no dependencies. Node 18+.
 
-## Structure
-- `src/layout.mjs` — head, nav, footer, WhatsApp links, routes, SEO tags, LocalBusiness schema. Social links go in `SOCIAL`.
-- `src/pages/home.mjs` — home page (ES + EN copy at the top of the file).
-- `src/pages/inner.mjs` — all other pages.
-- `src/blocks.mjs` — shared page blocks.
-- `src/ring3d.js` — 3D hero ring source (Three.js). Bundled to `public/assets/js/ring3d.js`.
-- `public/` — the deployable site. `node build.mjs` writes every page, `sitemap.xml` and `robots.txt` here.
+## Build
+    node build.mjs
+Output goes to `public/`. Vercel runs this automatically (`vercel.json`: buildCommand `node build.mjs`, outputDirectory `public`).
+The carousel appears when 3+ sites have a `site.jpg`.
 
-## Build locally
-```
-node build.mjs
-cd public && python3 -m http.server 8765   # open http://localhost:8765
-```
+## Deploy (GitHub -> Vercel)
+1. Create a GitHub repo and upload the CONTENTS of this folder (not the folder itself).
+2. In Vercel: Add New Project -> import the repo (or open the existing `bssens` project and connect the repo). Framework: Other. Leave the defaults from vercel.json.
+3. Add the domain bettersoftwaresolutions.org in Project -> Settings -> Domains and set the DNS records Vercel shows.
+4. Before launch, set SITE in src/layout.mjs to the real domain if it differs.
 
-Rebuild the 3D bundle only if you change `src/ring3d.js`:
-```
-npm i three esbuild
-npx esbuild src/ring3d.js --bundle --format=esm --minify --outfile=public/assets/js/ring3d.js
-```
+## Where things are
+- `src/pages/home.mjs`, `src/pages/inner.mjs`: page text (ES + EN). `src/layout.mjs`: nav, footer, WhatsApp links. `src/blocks.mjs`: shared blocks. `src/art.mjs`: line-drawing heroes (lobster, robot).
+- `src/clients.mjs`: client list, logo wall, case galleries, brand cards and the SITES carousel list.
+- `public/assets/clients/<slug>/`: `logo`, `logo-light`, `work-1..8`, `site` (read `_LEEME.txt` there). `node build.mjs` prints what is missing.
 
-## Deploy to Vercel
-1. Push this folder to a GitHub repo.
-2. In Vercel: Add New → Project → import the repo. Settings come from `vercel.json` (build `node build.mjs`, output `public`).
-3. Every push gives a preview URL; `main` goes to production.
+## Carousel (src/clients.mjs, SITES)
+Centered looping carousel, concave: selected site full size, neighbours at 80% and angled inward. Arrows, dots, counter, drag/swipe, arrow keys. Glass is used only on the arrows and the name pill. Shows when 3+ entries have `site.jpg`.
+| Site | Link |
+|---|---|
+| PROPESA | https://propesa.org/ |
+| Las Palmas | https://padelpalmas.vercel.app/ (temporary, replace when the club has a domain) |
+| Key Lime Maritime | https://www.keylimemaritime.com/ |
+| Lunar Painting | https://lunarpainting.com/ |
+Screenshots in `public/assets/clients/<slug>/site.jpg` were taken 13 Dec 2026 (1600x1000). Retake them when a site changes.
 
-## Connect bettersoftwaresolutions.org (at launch)
-In Vercel → Project → Settings → Domains, add `bettersoftwaresolutions.org` and `www.bettersoftwaresolutions.org`. Then at your DNS provider add the records Vercel shows. Typically:
-
-| Type | Name | Value |
-|------|------|-------|
-| A | @ | 76.76.21.21 |
-| CNAME | www | cname.vercel-dns.com |
-
-Use the exact values Vercel shows on the Domains screen if they differ.
-
-## Tuning
-- Colors, fonts and spacing: top of `public/assets/css/site.css` and the "Material pass" block.
-- WhatsApp number and prefilled messages: `src/layout.mjs` (`PHONE`, `MSG`).
-- 3D ring is skipped on reduced motion, data saver, low-memory or slow devices, and falls back to the SVG ring.
+## Rules
+- BSS is the only brand. Master Graphics pages were removed; /master-graphics/ redirects to /casos/#diseno.
+- IsabellaXV is personal: never use it.
+- PROPESA and the car system: no private data, sample data only. PROPESA has a logo only on purpose.
+- `[CONFIRM]` marks facts still to approve. "Autos Frontera" is the approved client display name. No founder names or bios on the site (corporate voice).
+- Contact is WhatsApp only: +52 646 344 3435. Privacy: privacy@bettersoftwaresolutions.org

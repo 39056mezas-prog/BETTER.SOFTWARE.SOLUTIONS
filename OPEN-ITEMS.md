@@ -1,13 +1,9 @@
-# Open items before launch
+# Open items (13 Dec 2026)
 
-Everything marked CONFIRM on the site is listed here.
-
-1. Social links (Facebook, Instagram, TikTok): send URLs, add to `SOCIAL` in `src/layout.mjs`. Hidden until then.
-2. PROPESA: one-line "problem" and an approved "what changed" result. Optional: photos or screenshots with no private data.
-3. Las Palmas: "problem" wording, "what changed", live URL, screenshots or a short screen recording.
-4. Autos Frontera (sample name for Edgar's system): "problem", "what changed", demo-data screenshots.
-5. Master Graphics: URLs and images for Lunar Painting, Key Lime Maritime, Metz Mods, Yahweh Arena.
-6. Robot: speed, accuracy, price, availability (only if you want them public). Photo or video of the prototype.
-7. Aviso de privacidad: full street address of the company (LFPDPPP requires it), launch date, whether analytics will be used. Have a lawyer review.
-8. English copy deck: final OK.
-9. Vercel: connect the GitHub repo, then add the domain records above at launch.
+- [ ] Case-study results approved by PROPESA, Las Palmas and the car-import client (`[CONFIRM]` on /casos/).
+- [ ] Robot page: specs, photos or video, real status. The hero uses the mechanism sketch only; no specs are claimed.
+- [ ] Las Palmas has no custom domain: carousel links to padelpalmas.vercel.app. Update SITES in src/clients.mjs when it gets one.
+- [ ] Connect bettersoftwaresolutions.org in Vercel and confirm SITE in src/layout.mjs.
+- [ ] Open the Las Palmas and car-system pages with those clients before launch (they were first marked as not public).
+- [ ] Legal: have a Mexican lawyer review the aviso de privacidad.
+- [ ] PROPESA: add only approved images (plant photos can show process details).

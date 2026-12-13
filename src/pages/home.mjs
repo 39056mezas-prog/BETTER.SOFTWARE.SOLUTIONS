@@ -1,3 +1,4 @@
+import { logoWall, siteCarousel } from "../clients.mjs";
 import { wa, btn, ROUTES } from "../layout.mjs";
 
 const C = {
@@ -30,7 +31,7 @@ const C = {
     offersH: "Qué hacemos",
     offers: [
       ["01", "Apps para tus procesos", "Lotes, inventario, pedidos, embarques y finanzas en un solo lugar."],
-      ["02", "Sitios web, también en 3D", "Un sitio que explica tu empresa y trae clientes."],
+      ["02", "Sitios web, 3D y marca", "Un sitio que explica tu empresa y trae clientes, con el logotipo y la imagen que lo acompañan."],
       ["03", "CRM y agente de ventas con IA", "Responde en WhatsApp y Messenger, y no pierde ningún contacto."],
     ],
     mini: [["Lotes", "Recepción → Embarque"], ["Inventario", "En tiempo real"], ["Pedidos", "Por cliente"], ["Finanzas", "Por lote"]],
@@ -83,7 +84,7 @@ const C = {
     offersH: "What we do",
     offers: [
       ["01", "Process apps", "Lots, inventory, orders, shipments and finances in one place."],
-      ["02", "Websites, including 3D", "A site that explains your company and brings in clients."],
+      ["02", "Websites, 3D and brand", "A site that explains your company and brings in clients, with the logo and look that go with it."],
       ["03", "CRM and AI sales agent", "Answers on WhatsApp and Messenger and never loses a lead."],
     ],
     mini: [["Lots", "Intake → Shipment"], ["Inventory", "Real time"], ["Orders", "By client"], ["Finances", "By lot"]],
@@ -118,6 +119,11 @@ const ringSvg = `<svg class="ring-fallback" viewBox="0 0 400 400" aria-hidden="t
     <circle cx="385" cy="200" r="9" fill="#1d3fd6"/>
   </g>
 </svg>`;
+
+const SITES_T = {
+  es: { title: "Sitios que hemos construido.", hint: "Arrastra, usa las flechas o toca un sitio. El del centro se abre.", openLabel: "Abrir sitio", soon: "Próximamente", go: "Ir al sitio", prev: "Sitio anterior", next: "Sitio siguiente" },
+  en: { title: "Sites we have built.", hint: "Drag, use the arrows or tap a site. The one in the middle opens.", openLabel: "Open site", soon: "Coming soon", go: "Go to site", prev: "Previous site", next: "Next site" },
+};
 
 export function home(lang) {
   const c = C[lang];
@@ -166,6 +172,8 @@ export function home(lang) {
   </div>
 </section>
 
+${siteCarousel(lang, SITES_T[lang])}
+
 <section class="section soft" aria-labelledby="case-h">
   <div class="wrap narrow reveal">
     <p class="label">${c.caseEyebrow}</p>
@@ -190,6 +198,8 @@ export function home(lang) {
     </figure>
   </div>
 </section>
+
+${logoWall(lang, lang === "es" ? "Empresas con las que hemos trabajado" : "Companies we have worked with")}
 
 <section class="section" aria-labelledby="local-h">
   <div class="wrap local">

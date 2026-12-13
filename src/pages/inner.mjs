@@ -1,5 +1,7 @@
 import { wa, btn, ROUTES, PHONE_DISPLAY, PRIVACY_EMAIL } from "../layout.mjs";
 import { pageHero, ledger, bullets, section, ctaBand, confirm } from "../blocks.mjs";
+import { lobsterArt, robotArt } from "../art.mjs";
+import { CLIENTS, clientsOf, gallery, logoOf, brandCard, siteCarousel } from "../clients.mjs";
 
 const CTA = { es: "Escríbenos por WhatsApp", en: "Message us on WhatsApp" };
 const QUOTE = { es: "Pide una cotización", en: "Get a quote" };
@@ -13,33 +15,44 @@ export function solutions(lang) {
         ["Sitios web y 3D", "Sitios rápidos que explican qué haces y cómo contactarte. Si tu negocio lo pide, lo hacemos en 3D o con animación, con reservas en línea."],
         ["CRM y agente de ventas con IA", "Un asistente que contesta en WhatsApp y Messenger a cualquier hora. Guarda cada contacto, da seguimiento y te pasa a los clientes listos para comprar."],
         ["Tienda en línea y catálogo de exportación", "Vende en línea o manda a tus compradores un catálogo con tus productos, presentaciones y una forma rápida de pedir cotización."],
+        ["Diseño y marca", "Logotipo, identidad, tarjetas, rotulación de vehículos y anuncios para redes. Para que tu empresa se vea tan bien como trabaja, en papel, en la calle y en pantalla."],
       ]
     : [
         ["Process apps", "Lot tracking, inventory, orders, shipments, finances and an investor portal. Works on tablet, phone and computer. Your team enters data once and everyone sees the same thing."],
         ["Websites and 3D", "Fast sites that explain what you do and how to reach you. When your business calls for it, we build it in 3D or with animation, with online booking."],
         ["CRM and AI sales agent", "An assistant that answers on WhatsApp and Messenger at any hour. It saves every contact, follows up and hands you the buyers who are ready."],
         ["Online store and export catalog", "Sell online, or send buyers a catalog with your products, pack sizes and a quick way to ask for a quote."],
+        ["Design and brand", "Logo, identity, business cards, vehicle graphics and social ads. So your company looks as good as it works: on paper, on the street and on screen."],
       ];
-  const withCta = items.map((it) => [it[0], it[1], `<p class="item-cta"><a class="link-arrow" href="${wa(lang)}" target="_blank" rel="noopener">${QUOTE[lang]}</a></p>`]);
+  const withCta = items.map((it, i) => [it[0], it[1], `<p class="item-cta"><a class="link-arrow" href="${wa(lang, i === 4 ? "design" : "default")}" target="_blank" rel="noopener">${QUOTE[lang]}</a></p>`]);
   return {
     key: "solutions",
     title: es ? "Soluciones · Apps, sitios web, CRM con IA y catálogos | BSS" : "Solutions · Apps, websites, AI CRM and catalogs | BSS",
     description: es
-      ? "Apps de procesos, sitios web y 3D, CRM con agente de ventas con IA, tienda en línea y catálogo de exportación. Hechos a la medida en Ensenada."
-      : "Process apps, websites and 3D, CRM with an AI sales agent, online stores and export catalogs. Custom built in Ensenada.",
+      ? "Apps de procesos, sitios web y 3D, CRM con agente de ventas con IA, tienda en línea, catálogo de exportación y diseño de marca. Hechos a la medida en Ensenada."
+      : "Process apps, websites and 3D, CRM with an AI sales agent, online stores, export catalogs and brand design. Custom built in Ensenada.",
     body:
-      pageHero({ label: es ? "Soluciones" : "Solutions", h1: es ? "Cuatro cosas que hacemos bien." : "Four things we do well.", lead: es ? "Cada sistema se hace a la medida. Primero entendemos tu operación, después construimos." : "Every system is custom. First we learn how you operate, then we build." }) +
+      pageHero({ label: es ? "Soluciones" : "Solutions", h1: es ? "Cinco cosas que hacemos bien." : "Five things we do well.", lead: es ? "Cada sistema se hace a la medida. Primero entendemos tu operación, después construimos." : "Every system is custom. First we learn how you operate, then we build." }) +
       section({ body: ledger(withCta) }) +
       ctaBand({ lang, title: es ? "¿Cuál necesitas primero?" : "Which one do you need first?", text: es ? "Cuéntanos por WhatsApp y te decimos por dónde empezar." : "Tell us on WhatsApp and we'll tell you where to start.", button: CTA[lang] }),
   };
 }
 
+const SITES_TEXT = {
+  es: { title: "Sitios que hemos construido.", hint: "Arrastra, usa las flechas o toca un sitio. El del centro se abre.", openLabel: "Abrir sitio", soon: "Próximamente", go: "Ir al sitio", prev: "Sitio anterior", next: "Sitio siguiente" },
+  en: { title: "Sites we have built.", hint: "Drag, use the arrows or tap a site. The one in the middle opens.", openLabel: "Open site", soon: "Coming soon", go: "Go to site", prev: "Previous site", next: "Next site" },
+};
+
 /* ---------------- Casos ---------------- */
 export function cases(lang) {
   const es = lang === "es";
   const L = es ? { p: "Problema", b: "Lo que construimos", c: "Qué cambió" } : { p: "Problem", b: "What we built", c: "What changed" };
-  const caseBlock = (id, label, title, p, b, c, note) => `
-<article class="case-entry reveal" id="${id}">
+  const cl = (slug) => CLIENTS.find((x) => x.slug === slug);
+  const caseBlock = (slug, label, title, p, b, c, note) => {
+    const logo = logoOf(slug);
+    return `
+<article class="case-entry reveal" id="${slug}">
+  ${logo ? `<img class="case-logo${cl(slug).plate ? " plate" : ""}" src="${logo}" alt="${title}" loading="lazy" decoding="async">` : ""}
   <p class="label">${label}</p>
   <h2>${title}</h2>
   <dl class="case-dl">
@@ -47,19 +60,19 @@ export function cases(lang) {
     <div><dt>${L.b}</dt><dd>${b}</dd></div>
     <div><dt>${L.c}</dt><dd>${c}</dd></div>
   </dl>
+  ${gallery(cl(slug), lang)}
   ${note ? `<p class="note">${note}</p>` : ""}
 </article>`;
-  const mg = es
-    ? [["Lunar Painting", "Sitio web."], ["Key Lime Maritime", "Tarjetas de presentación, rotulación de vehículo y sitio web."], ["Metz Mods", "Logotipo, sitio web y anuncios."], ["Yahweh Arena", "Logotipo y sitio web."]]
-    : [["Lunar Painting", "Website."], ["Key Lime Maritime", "Business cards, vehicle graphics and website."], ["Metz Mods", "Logo, website and ads."], ["Yahweh Arena", "Logo and website."]];
+  };
   return {
     key: "cases",
     title: es ? "Casos · PROPESA, Las Palmas y más | BSS" : "Cases · PROPESA, Las Palmas and more | BSS",
     description: es
-      ? "Trabajo real para empresas reales: app de lotes para PROPESA, sitio 3D para Club de Pádel Las Palmas, sistema automotriz y proyectos de Master Graphics."
-      : "Real work for real companies: a lot-tracking app for PROPESA, a 3D site for Las Palmas Padel Club, a vehicle system and Master Graphics projects.",
+      ? "Trabajo real para empresas reales: app de lotes para PROPESA, sitio 3D para Club de Pádel Las Palmas, sistema automotriz y proyectos de diseño de marca y web."
+      : "Real work for real companies: a lot-tracking app for PROPESA, a 3D site for Las Palmas Padel Club, a vehicle system and brand and web design projects.",
     body:
       pageHero({ label: es ? "Casos" : "Cases", h1: es ? "Trabajo real, para empresas reales." : "Real work, for real companies.", lead: es ? "Cada caso cuenta el problema, lo que construimos y lo que cambió." : "Each case covers the problem, what we built and what changed." }) +
+      siteCarousel(lang, SITES_TEXT[lang]) +
       `<section class="section" style="padding-top:0"><div class="wrap cases-list">` +
       caseBlock("propesa", es ? "Exportadora de langosta roja viva · Ensenada" : "Live red lobster exporter · Ensenada", "PROPESA",
         (es ? "Seguir cada lote a mano, entre hojas de cálculo y papel. " : "Tracking every lot by hand, across spreadsheets and paper. ") + confirm(),
@@ -70,12 +83,14 @@ export function cases(lang) {
         (es ? "Un club con 9 canchas y restaurante-bar necesitaba mostrarse y recibir reservas en línea. " : "A club with 9 courts and a restaurant-bar needed to show itself and take bookings online. ") + confirm(),
         es ? "Un sitio web en 3D con el terreno real del club, tomado con dron, y reservas en línea." : "A 3D website of the club's real terrain, captured by drone, with online booking.",
         confirm()) +
-      caseBlock("autos-frontera", es ? "Importación de autos · nombre de ejemplo" : "Car imports · sample name", "Autos Frontera",
+      caseBlock("autos-frontera", es ? "Importación de autos" : "Car imports", "Autos Frontera",
         (es ? "Un negocio de importación de autos llevaba su control en hojas sueltas. " : "A car import business ran its records on loose spreadsheets. ") + confirm(),
         es ? "Un sistema de control interno y un catálogo público de autos disponibles." : "An internal control system and a public catalog of available cars.",
         confirm(),
         es ? "Todas las imágenes usan datos de ejemplo." : "All images use sample data.") +
-      `<article class="case-entry reveal" id="master-graphics"><p class="label">${es ? "Diseño y marketing" : "Design and marketing"}</p><h2>Master Graphics</h2>${ledger(mg)}<p><a class="link-arrow" href="${ROUTES.mg[lang]}">${es ? "Conocer Master Graphics" : "About Master Graphics"}</a></p></article>` +
+      `<div id="diseno" class="design-block"><p class="label">${es ? "Diseño de marca y web" : "Brand and web design"}</p><h2>${es ? "Marcas que se ven como el trabajo que hacen." : "Brands that look like the work they do."}</h2>
+        <div class="brand-grid">${clientsOf("brand").map((c) => brandCard(c, lang)).join("")}</div>
+        <p style="margin-top:2.5rem"><a class="link-arrow" href="${wa(lang, "design")}" target="_blank" rel="noopener">${es ? "Cotiza diseño de marca" : "Get a brand design quote"}</a></p></div>` +
       `</div></section>` +
       ctaBand({ lang, title: es ? "¿Tu empresa podría ser el próximo caso?" : "Could your company be the next case?", button: CTA[lang] }),
   };
@@ -98,7 +113,7 @@ export function seafood(lang) {
       serviceType: es ? "Software de rastreo de lotes y embarques" : "Lot and shipment tracking software",
     }],
     body:
-      pageHero({ label: es ? "Para empresas pesqueras" : "For seafood companies", h1: es ? "Sistemas para empacadoras, exportadoras y cooperativas." : "Systems for packers, exporters and cooperatives.", lead: es ? "Empezamos en la industria pesquera de Baja California. Conocemos el ritmo de una planta: producto vivo, poco tiempo y mucho papel." : "We started in the Baja California seafood industry. We know how a plant runs: live product, little time and lots of paper.", ctaLang: lang, ctaKey: "seafood", ctaText: CTA[lang] }) +
+      pageHero({ art: lobsterArt(), label: es ? "Para empresas pesqueras" : "For seafood companies", h1: es ? "Sistemas para empacadoras, exportadoras y cooperativas." : "Systems for packers, exporters and cooperatives.", lead: es ? "Empezamos en la industria pesquera de Baja California. Conocemos el ritmo de una planta: producto vivo, poco tiempo y mucho papel." : "We started in the Baja California seafood industry. We know how a plant runs: live product, little time and lots of paper.", ctaLang: lang, ctaKey: "seafood", ctaText: CTA[lang] }) +
       section({ title: es ? "Lo que resolvemos" : "What we solve", body: ledger(es
         ? [["Saber dónde está cada lote, en todo momento."], ["Capturar en planta desde una tablet, sin volver a escribir en Excel."], ["Preparar embarques con la información lista."], ["Dar a socios e inversionistas una vista clara, sin mandar archivos."], ["Responder a compradores con un catálogo de exportación."]]
         : [["Know where every lot is, at all times."], ["Enter data on the plant floor from a tablet, with no retyping into Excel."], ["Prepare shipments with the information ready."], ["Give partners and investors a clear view, without emailing files."], ["Answer buyers with an export catalog."]]) }) +
@@ -177,34 +192,13 @@ export function robot(lang) {
       ? "Un robot que clasifica por tamaño y peso con los rangos que tú defines. Sirve para cualquier especie o producto. Hoy clasifica langosta. En desarrollo."
       : "A robot that sorts by size and weight using the ranges you set. Works for any species or product. Today it sorts lobster. In development.",
     body:
-      pageHero({ label: { text: es ? "En desarrollo" : "In development", accent: true }, h1: es ? "Un robot que clasifica con tus reglas." : "A robot that sorts by your rules.", lead: es ? "Tú defines los rangos de tamaño y peso. El robot separa cada pieza en su grupo. Por eso sirve para cualquier especie o producto. Hoy clasifica langosta." : "You set the size and weight ranges. The robot sends each piece to its group. That's why it works for any species or product. Today it sorts lobster.", ctaLang: lang, ctaKey: "robot", ctaText: es ? "Pregunta por el robot" : "Ask about the robot" }) +
+      pageHero({ art: robotArt(lang), label: { text: es ? "En desarrollo" : "In development", accent: true }, h1: es ? "Un robot que clasifica con tus reglas." : "A robot that sorts by your rules.", lead: es ? "Tú defines los rangos de tamaño y peso. El robot separa cada pieza en su grupo. Por eso sirve para cualquier especie o producto. Hoy clasifica langosta." : "You set the size and weight ranges. The robot sends each piece to its group. That's why it works for any species or product. Today it sorts lobster.", ctaLang: lang, ctaKey: "robot", ctaText: es ? "Pregunta por el robot" : "Ask about the robot" }) +
       section({ dark: true, body: robotDiagram(lang) }) +
       section({ title: es ? "Cómo funcionan los rangos" : "How the ranges work", body: ledger(es
         ? [["Defines tus grupos.", "Por ejemplo: chica, mediana, grande."], ["Pones un rango a cada grupo.", "De tamaño y de peso."], ["El robot mide cada pieza.", "Y la manda al grupo que le toca."], ["¿Cambia el producto o el cliente?", "Cambias los rangos, no la máquina."]]
         : [["Define your groups.", "For example: small, medium, large."], ["Give each group a range.", "Size and weight."], ["The robot measures each piece.", "And sends it to the right group."], ["New product or new buyer?", "Change the ranges, not the machine."]]) }) +
       section({ soft: true, title: es ? "Detalles técnicos" : "Technical details", body: `<p class="reveal">${es ? "Velocidad, precisión, precio y disponibilidad se publican solo con datos confirmados." : "Speed, accuracy, price and availability are published only with confirmed data."} ${confirm()}</p>` }) +
       ctaBand({ lang, key: "robot", title: es ? "¿Te interesa para tu planta?" : "Interested for your plant?", button: es ? "Pregunta por el robot" : "Ask about the robot" }),
-  };
-}
-
-/* ---------------- Master Graphics ---------------- */
-export function mg(lang) {
-  const es = lang === "es";
-  return {
-    key: "mg",
-    title: es ? "Master Graphics · Diseño y marketing, una línea de BSS" : "Master Graphics · Design and marketing, a BSS line",
-    description: es
-      ? "Logotipos, identidad de marca, impresos, rotulación de vehículos, sitios web y anuncios. Master Graphics es el área de diseño y marketing de BSS."
-      : "Logos, brand identity, print, vehicle graphics, websites and ads. Master Graphics is the design and marketing side of BSS.",
-    body:
-      pageHero({ label: es ? "Una línea de servicio de BSS" : "A BSS service line", h1: es ? "Diseño y marketing para que te conozcan." : "Design and marketing that gets you known.", lead: es ? "Master Graphics es el área de diseño y marketing de BSS. Hacemos la imagen de tu marca y la ponemos a trabajar." : "Master Graphics is the design and marketing side of BSS. We build your brand's look and put it to work.", ctaLang: lang, ctaKey: "mg", ctaText: CTA[lang] }) +
-      section({ title: es ? "Qué hacemos" : "What we do", body: bullets(es
-        ? ["Logotipos e identidad de marca.", "Tarjetas de presentación e impresos.", "Rotulación de vehículos.", "Sitios web.", "Anuncios para redes sociales."]
-        : ["Logos and brand identity.", "Business cards and print.", "Vehicle graphics.", "Websites.", "Social media ads."]) }) +
-      section({ soft: true, title: es ? "Trabajos" : "Work", body: ledger(es
-        ? [["Lunar Painting", "Sitio web."], ["Key Lime Maritime", "Tarjetas, rotulación de vehículo y sitio web."], ["Metz Mods", "Logotipo, sitio web y anuncios."], ["Yahweh Arena", "Logotipo y sitio web."]]
-        : [["Lunar Painting", "Website."], ["Key Lime Maritime", "Cards, vehicle graphics and website."], ["Metz Mods", "Logo, website and ads."], ["Yahweh Arena", "Logo and website."]]) }) +
-      ctaBand({ lang, key: "mg", title: es ? "¿Tu marca necesita verse como tu trabajo?" : "Does your brand need to look like your work?", button: CTA[lang] }),
   };
 }
 
@@ -225,7 +219,9 @@ export function about(lang) {
       section({ soft: true, title: es ? "Cómo somos" : "How we work with people", body: ledger(es
         ? [["Primero escuchamos. Después construimos."], ["Te decimos qué sí y qué no conviene hacer."], ["Lo que acordamos, va por escrito."]]
         : [["We listen first, then build."], ["We tell you what is and isn't worth doing."], ["What we agree goes in writing."]]) }) +
-      section({ title: es ? "Nuestras líneas" : "Our lines", body: ledger([["BSS", es ? "Apps, sitios web, CRM y robótica." : "Apps, websites, CRM and robotics."], ["Master Graphics", es ? "Diseño y marketing." : "Design and marketing."]], { numerals: false }) }) +
+      section({ title: es ? "Un solo equipo" : "One team", body: ledger(es
+        ? [["Software y robótica.", "Apps de procesos, CRM con IA, tiendas y el robot clasificador."], ["Diseño y marca.", "Logotipos, impresos, rotulación, anuncios y sitios web."]]
+        : [["Software and robotics.", "Process apps, AI CRM, stores and the sorting robot."], ["Design and brand.", "Logos, print, vehicle graphics, ads and websites."]], { numerals: false }) }) +
       ctaBand({ lang, title: es ? "Platiquemos." : "Let's talk.", button: CTA[lang] }),
   };
 }
