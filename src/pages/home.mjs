@@ -32,8 +32,8 @@ const C = {
     offersH: "Qué hacemos",
     offers: [
       ["01", "Apps para tus procesos", "Lotes, inventario, pedidos, embarques y finanzas en un solo lugar."],
-      ["02", "Sitios web, 3D y marca", "Un sitio que explica tu empresa y trae clientes, con el logotipo y la imagen que lo acompañan."],
-      ["03", "CRM y agente de ventas con IA", "Responde en WhatsApp y Messenger, y no pierde ningún contacto."],
+      ["02", "Sitios web, 3D y marca", "Un sitio que explica qué hace tu empresa y cómo contactarla, con el logotipo y la imagen que lo acompañan."],
+      ["03", "CRM y agente de ventas con IA", "Contesta en WhatsApp y Messenger y guarda cada contacto."],
     ],
     mini: [["Lotes", "Recepción → Embarque"], ["Inventario", "En tiempo real"], ["Pedidos", "Por cliente"], ["Finanzas", "Por lote"]],
     allSolutions: "Ver las cinco soluciones",
@@ -51,7 +51,7 @@ const C = {
     concept: "Concepto · ilustración. Los rangos los define el usuario.",
     localEyebrow: "Equipo en Ensenada",
     localH: "Estamos aquí, en Ensenada.",
-    localP: "Visitamos tu planta, entendemos cómo trabajas y construimos sobre eso. Si algo falla, nos escribes y te contestamos.",
+    localP: "Visitamos tu planta o tu oficina para ver cómo trabajas antes de construir. Si algo falla, nos escribes y te contestamos.",
     localList: ["Vamos a tu planta o a tu oficina.", "Hablamos tu idioma y conocemos la región.", "Lo que acordamos, va por escrito."],
     closeH: "Evolucionemos los sistemas de tu negocio.",
     closeP: "Cuéntanos cómo trabajas hoy. Una conversación por WhatsApp basta para empezar.",
@@ -85,8 +85,8 @@ const C = {
     offersH: "What we do",
     offers: [
       ["01", "Process apps", "Lots, inventory, orders, shipments and finances in one place."],
-      ["02", "Websites, 3D and brand", "A site that explains your company and brings in clients, with the logo and look that go with it."],
-      ["03", "CRM and AI sales agent", "Answers on WhatsApp and Messenger and never loses a lead."],
+      ["02", "Websites, 3D and brand", "A site that explains what your company does and how to reach you, with the logo and look that go with it."],
+      ["03", "CRM and AI sales agent", "Answers on WhatsApp and Messenger and keeps a record of every lead."],
     ],
     mini: [["Lots", "Intake → Shipment"], ["Inventory", "Real time"], ["Orders", "By client"], ["Finances", "By lot"]],
     allSolutions: "See all five solutions",
@@ -104,22 +104,12 @@ const C = {
     concept: "Concept · illustration. The user sets the ranges.",
     localEyebrow: "Team in Ensenada",
     localH: "We're here, in Ensenada.",
-    localP: "We visit your plant, learn how you work and build on that. If something breaks, message us and we answer.",
+    localP: "We visit your plant or office to see how you work before we build anything. If something breaks, message us and we answer.",
     localList: ["We come to your plant or office.", "We work in English and Spanish, on both sides of the border.", "What we agree goes in writing."],
     closeH: "Let's bring your business systems up to date.",
     closeP: "Tell us how you work today. One WhatsApp conversation is enough to start.",
   },
 };
-
-const engraving = `<svg class="engraving" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="#141312" stroke-width="0.6"><circle cx="200" cy="200" r="192"/><circle cx="200" cy="200" r="150" stroke-dasharray="1 4"/><circle cx="200" cy="200" r="96"/><line x1="200" y1="0" x2="200" y2="400"/><line x1="0" y1="200" x2="400" y2="200"/><line x1="40" y1="300" x2="360" y2="100" stroke-dasharray="2 3"/><rect x="76" y="124" width="248" height="153" stroke-width="0.4"/><line x1="392.0" y1="200.0" x2="376.0" y2="200.0"/><line x1="391.3" y1="216.7" x2="383.3" y2="216.0"/><line x1="389.1" y1="233.3" x2="381.2" y2="232.0"/><line x1="385.5" y1="249.7" x2="377.7" y2="247.6"/><line x1="380.4" y1="265.7" x2="372.9" y2="262.9"/><line x1="374.0" y1="281.1" x2="366.8" y2="277.8"/><line x1="366.3" y1="296.0" x2="352.4" y2="288.0"/><line x1="357.3" y1="310.1" x2="350.7" y2="305.5"/><line x1="347.1" y1="323.4" x2="341.0" y2="318.3"/><line x1="335.8" y1="335.8" x2="330.1" y2="330.1"/><line x1="323.4" y1="347.1" x2="318.3" y2="341.0"/><line x1="310.1" y1="357.3" x2="305.5" y2="350.7"/><line x1="296.0" y1="366.3" x2="288.0" y2="352.4"/><line x1="281.1" y1="374.0" x2="277.8" y2="366.8"/><line x1="265.7" y1="380.4" x2="262.9" y2="372.9"/><line x1="249.7" y1="385.5" x2="247.6" y2="377.7"/><line x1="233.3" y1="389.1" x2="232.0" y2="381.2"/><line x1="216.7" y1="391.3" x2="216.0" y2="383.3"/><line x1="200.0" y1="392.0" x2="200.0" y2="376.0"/><line x1="183.3" y1="391.3" x2="184.0" y2="383.3"/><line x1="166.7" y1="389.1" x2="168.0" y2="381.2"/><line x1="150.3" y1="385.5" x2="152.4" y2="377.7"/><line x1="134.3" y1="380.4" x2="137.1" y2="372.9"/><line x1="118.9" y1="374.0" x2="122.2" y2="366.8"/><line x1="104.0" y1="366.3" x2="112.0" y2="352.4"/><line x1="89.9" y1="357.3" x2="94.5" y2="350.7"/><line x1="76.6" y1="347.1" x2="81.7" y2="341.0"/><line x1="64.2" y1="335.8" x2="69.9" y2="330.1"/><line x1="52.9" y1="323.4" x2="59.0" y2="318.3"/><line x1="42.7" y1="310.1" x2="49.3" y2="305.5"/><line x1="33.7" y1="296.0" x2="47.6" y2="288.0"/><line x1="26.0" y1="281.1" x2="33.2" y2="277.8"/><line x1="19.6" y1="265.7" x2="27.1" y2="262.9"/><line x1="14.5" y1="249.7" x2="22.3" y2="247.6"/><line x1="10.9" y1="233.3" x2="18.8" y2="232.0"/><line x1="8.7" y1="216.7" x2="16.7" y2="216.0"/><line x1="8.0" y1="200.0" x2="24.0" y2="200.0"/><line x1="8.7" y1="183.3" x2="16.7" y2="184.0"/><line x1="10.9" y1="166.7" x2="18.8" y2="168.0"/><line x1="14.5" y1="150.3" x2="22.3" y2="152.4"/><line x1="19.6" y1="134.3" x2="27.1" y2="137.1"/><line x1="26.0" y1="118.9" x2="33.2" y2="122.2"/><line x1="33.7" y1="104.0" x2="47.6" y2="112.0"/><line x1="42.7" y1="89.9" x2="49.3" y2="94.5"/><line x1="52.9" y1="76.6" x2="59.0" y2="81.7"/><line x1="64.2" y1="64.2" x2="69.9" y2="69.9"/><line x1="76.6" y1="52.9" x2="81.7" y2="59.0"/><line x1="89.9" y1="42.7" x2="94.5" y2="49.3"/><line x1="104.0" y1="33.7" x2="112.0" y2="47.6"/><line x1="118.9" y1="26.0" x2="122.2" y2="33.2"/><line x1="134.3" y1="19.6" x2="137.1" y2="27.1"/><line x1="150.3" y1="14.5" x2="152.4" y2="22.3"/><line x1="166.7" y1="10.9" x2="168.0" y2="18.8"/><line x1="183.3" y1="8.7" x2="184.0" y2="16.7"/><line x1="200.0" y1="8.0" x2="200.0" y2="24.0"/><line x1="216.7" y1="8.7" x2="216.0" y2="16.7"/><line x1="233.3" y1="10.9" x2="232.0" y2="18.8"/><line x1="249.7" y1="14.5" x2="247.6" y2="22.3"/><line x1="265.7" y1="19.6" x2="262.9" y2="27.1"/><line x1="281.1" y1="26.0" x2="277.8" y2="33.2"/><line x1="296.0" y1="33.7" x2="288.0" y2="47.6"/><line x1="310.1" y1="42.7" x2="305.5" y2="49.3"/><line x1="323.4" y1="52.9" x2="318.3" y2="59.0"/><line x1="335.8" y1="64.2" x2="330.1" y2="69.9"/><line x1="347.1" y1="76.6" x2="341.0" y2="81.7"/><line x1="357.3" y1="89.9" x2="350.7" y2="94.5"/><line x1="366.3" y1="104.0" x2="352.4" y2="112.0"/><line x1="374.0" y1="118.9" x2="366.8" y2="122.2"/><line x1="380.4" y1="134.3" x2="372.9" y2="137.1"/><line x1="385.5" y1="150.3" x2="377.7" y2="152.4"/><line x1="389.1" y1="166.7" x2="381.2" y2="168.0"/><line x1="391.3" y1="183.3" x2="383.3" y2="184.0"/></g></svg>`;
-
-const ringSvg = `<svg class="ring-fallback" viewBox="0 0 400 400" aria-hidden="true">
-  <g transform="rotate(-32 200 200)">
-    <ellipse cx="200" cy="200" rx="185" ry="78" fill="none" stroke="#838386" stroke-width="14"/>
-    <ellipse cx="200" cy="200" rx="124" ry="52" fill="none" stroke="#0b0b0c" stroke-width="4"/>
-    <circle cx="385" cy="200" r="9" fill="#1d3fd6"/>
-  </g>
-</svg>`;
 
 const SITES_T = {
   es: { title: "Sitios que hemos construido.", hint: "", openLabel: "Abrir sitio", soon: "Próximamente", go: "Ir al sitio", prev: "Sitio anterior", next: "Sitio siguiente", newTab: "(se abre en una pestaña nueva)" },
@@ -139,7 +129,6 @@ export function home(lang) {
         <p class="lead">${c.sub}</p>
         <div class="hero-actions" data-hero-cta><a class="btn" href="#ideas">${c.heroCta}<span class="ic">${ICON.arrow.replace('d="M7 17 17 7M8 7h9v9"', 'd="M12 5v14M6 13l6 6 6-6"')}</span></a><a class="link-arrow" href="${wa(lang)}" target="_blank" rel="noopener">${c.cta}</a></div>
       </div>
-      <div class="hero-visual" data-ring3d>${engraving}${ringSvg}</div>
     </div>
   </div>
 </section>

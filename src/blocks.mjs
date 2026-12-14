@@ -51,7 +51,7 @@ const IDEAS = {
   es: {
     label: "¿No sabes por dónde empezar?",
     h: "Cuéntanos de tu negocio. Te decimos qué podemos digitalizar.",
-    p: "Muchos negocios no saben qué se puede hacer con tecnología. Para eso estamos. Escríbenos qué hace tu negocio y qué haces hoy en papel, libretas o Excel, y te respondemos con ideas concretas.",
+    p: "Muchos negocios no saben qué se puede hacer con tecnología. Escríbenos qué hace tu negocio y qué haces hoy en papel, libretas o Excel, y te respondemos con ideas concretas.",
     biz: "¿Qué hace tu negocio?", bizPh: "Ej. restaurante, taller, empacadora, clínica",
     paper: "¿Qué haces hoy en papel o a mano?", paperPh: "Ej. pedidos en libreta, inventario en Excel, citas por teléfono",
     q: "¿Alguna pregunta? (opcional)", qPh: "Lo que quieras saber",
@@ -64,7 +64,7 @@ const IDEAS = {
   en: {
     label: "Not sure where to start?",
     h: "Tell us about your business. We'll tell you what we can digitize.",
-    p: "Many businesses don't know what technology can do for them. That's what we're here for. Tell us what your business does and what you still do on paper, in notebooks or in spreadsheets, and we'll reply with concrete ideas.",
+    p: "Many businesses don't know what technology can do for them. Tell us what your business does and what you still do on paper, in notebooks or in spreadsheets, and we'll reply with concrete ideas.",
     biz: "What does your business do?", bizPh: "E.g. restaurant, repair shop, seafood packer, clinic",
     paper: "What do you do on paper or by hand today?", paperPh: "E.g. orders in a notebook, inventory in Excel, bookings by phone",
     q: "Any questions? (optional)", qPh: "Anything you want to know",

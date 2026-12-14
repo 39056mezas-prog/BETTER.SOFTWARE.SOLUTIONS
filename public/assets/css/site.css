@@ -675,3 +675,8 @@ img.plate { background: #0d0d0f; padding: 0.55rem 1rem; border-radius: 0.75rem; 
 .ideas-form .btn { justify-self: start; border: 0; cursor: pointer; font: inherit; font-weight: 600; }
 .ideas-form .fine { margin: 0; font-size: 0.85rem; color: var(--text-gray); }
 @media (max-width: 860px) { .ideas-grid { grid-template-columns: 1fr; grid-template-areas: "intro" "form" "ex"; } .ideas-form { margin-top: 2rem; } .ideas-form .btn { justify-self: stretch; justify-content: space-between; } }
+
+/* Hero without the ring: one column, wider headline */
+.hero-grid { grid-template-columns: 1fr; }
+.hero h1 { max-width: 14ch; font-size: clamp(2.9rem, 8vw, 6.4rem); }
+.hero .lead { max-width: 38em; }

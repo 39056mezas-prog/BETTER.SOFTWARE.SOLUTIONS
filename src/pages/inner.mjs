@@ -13,16 +13,16 @@ export function solutions(lang) {
     ? [
         ["Apps para tus procesos", "Rastreo de lotes, inventario, pedidos, embarques, finanzas y portal para inversionistas. Funciona en tablet, celular y computadora. Tu equipo captura una vez y todos ven lo mismo."],
         ["Sitios web y 3D", "Sitios rápidos que explican qué haces y cómo contactarte. Si tu negocio lo pide, lo hacemos en 3D o con animación, con reservas en línea."],
-        ["CRM y agente de ventas con IA", "Un asistente que contesta en WhatsApp y Messenger a cualquier hora. Guarda cada contacto, da seguimiento y te pasa a los clientes listos para comprar."],
+        ["CRM y agente de ventas con IA", "Un asistente que contesta en WhatsApp y Messenger a cualquier hora. Guarda cada contacto, da seguimiento y te avisa cuando alguien está listo para comprar."],
         ["Tienda en línea y catálogo de exportación", "Vende en línea o manda a tus compradores un catálogo con tus productos, presentaciones y una forma rápida de pedir cotización."],
-        ["Diseño y marca", "Logotipo, identidad, tarjetas, rotulación de vehículos y anuncios para redes. Para que tu empresa se vea tan bien como trabaja, en papel, en la calle y en pantalla."],
+        ["Diseño y marca", "Logotipo, identidad, tarjetas, rotulación de vehículos y anuncios para redes."],
       ]
     : [
         ["Process apps", "Lot tracking, inventory, orders, shipments, finances and an investor portal. Works on tablet, phone and computer. Your team enters data once and everyone sees the same thing."],
         ["Websites and 3D", "Fast sites that explain what you do and how to reach you. When your business calls for it, we build it in 3D or with animation, with online booking."],
         ["CRM and AI sales agent", "An assistant that answers on WhatsApp and Messenger at any hour. It saves every contact, follows up and hands you the buyers who are ready."],
         ["Online store and export catalog", "Sell online, or send buyers a catalog with your products, pack sizes and a quick way to ask for a quote."],
-        ["Design and brand", "Logo, identity, business cards, vehicle graphics and social ads. So your company looks as good as it works: on paper, on the street and on screen."],
+        ["Design and brand", "Logo, identity, business cards, vehicle graphics and social ads."],
       ];
   const withCta = items.map((it, i) => [it[0], it[1], `<p class="item-cta"><a class="link-arrow" href="${wa(lang, i === 4 ? "design" : "default")}" target="_blank" rel="noopener">${QUOTE[lang]}</a></p>`]);
   return {
@@ -32,7 +32,7 @@ export function solutions(lang) {
       ? "Apps de procesos, sitios web y 3D, CRM con agente de ventas con IA, tienda en línea, catálogo de exportación y diseño de marca. Hechos a la medida en Ensenada."
       : "Process apps, websites and 3D, CRM with an AI sales agent, online stores, export catalogs and brand design. Custom built in Ensenada.",
     body:
-      pageHero({ label: es ? "Soluciones" : "Solutions", h1: es ? "Cinco cosas que hacemos bien." : "Five things we do well.", lead: es ? "Cada sistema se hace a la medida. Primero entendemos tu operación, después construimos." : "Every system is custom. First we learn how you operate, then we build." }) +
+      pageHero({ label: es ? "Soluciones" : "Solutions", h1: es ? "Lo que construimos para tu negocio." : "What we build for your business.", lead: es ? "Cada sistema se hace a la medida. Primero entendemos tu operación, después construimos." : "Every system is custom. First we learn how you operate, then we build." }) +
       section({ body: ledger(withCta, { h: "h2" }) }) +
       ctaBand({ lang, title: es ? "¿Cuál necesitas primero?" : "Which one do you need first?", text: es ? "Cuéntanos por WhatsApp y te decimos por dónde empezar." : "Tell us on WhatsApp and we'll tell you where to start.", button: CTA[lang] }),
   };
@@ -71,7 +71,7 @@ export function cases(lang) {
       ? "Trabajo real para empresas reales: app de lotes para PROPESA, sitio 3D para Club de Pádel Las Palmas y proyectos de diseño de marca y web."
       : "Real work for real companies: a lot-tracking app for PROPESA, a 3D site for Las Palmas Padel Club and brand and web design projects.",
     body:
-      pageHero({ label: es ? "Casos" : "Cases", h1: es ? "Trabajo real, para empresas reales." : "Real work, for real companies.", lead: es ? "Cada caso cuenta el problema, lo que construimos y lo que cambió." : "Each case covers the problem, what we built and what changed." }) +
+      pageHero({ label: es ? "Casos" : "Cases", h1: es ? "Lo que hemos construido." : "What we've built.", lead: es ? "Cada caso cuenta el problema, lo que construimos y lo que cambió." : "Each case covers the problem, what we built and what changed." }) +
       siteCarousel(lang, SITES_TEXT[lang]) +
       `<section class="section" style="padding-top:0"><div class="wrap cases-list">` +
       caseBlock("propesa", es ? "Exportadora de langosta roja viva · Ensenada" : "Live red lobster exporter · Ensenada", "PROPESA",
@@ -89,7 +89,7 @@ export function cases(lang) {
         es ? "Un sistema de control interno y un catálogo público de autos disponibles." : "An internal control system and a public catalog of available cars.",
         confirm(),
         es ? "Todas las imágenes usan datos de ejemplo." : "All images use sample data.") : "") +
-      `<div id="diseno" class="design-block"><p class="label">${es ? "Diseño de marca y web" : "Brand and web design"}</p><h2>${es ? "Marcas que se ven como el trabajo que hacen." : "Brands that look like the work they do."}</h2>
+      `<div id="diseno" class="design-block"><p class="label">${es ? "Diseño de marca y web" : "Brand and web design"}</p><h2>${es ? "Logotipos, rotulación y sitios web para nuestros clientes." : "Logos, vehicle graphics and websites for our clients."}</h2>
         <div class="brand-grid">${clientsOf("brand").map((c) => brandCard(c, lang)).join("")}</div>
         <p style="margin-top:2.5rem"><a class="link-arrow" href="${wa(lang, "design")}" target="_blank" rel="noopener">${es ? "Cotiza diseño de marca" : "Get a brand design quote"}</a></p></div>` +
       `</div></section>` +
@@ -136,7 +136,7 @@ export function process(lang) {
       ? "Conversación, propuesta, construcción, capacitación y soporte. Después de entregar, un plan mensual con hosting, respaldos, cambios y soporte."
       : "Conversation, proposal, build, training and support. After delivery, a monthly plan with hosting, backups, changes and support.",
     body:
-      pageHero({ label: es ? "Cómo trabajamos" : "How we work", h1: es ? "Cuatro pasos. Sin sorpresas." : "Four steps. No surprises." }) +
+      pageHero({ label: es ? "Cómo trabajamos" : "How we work", h1: es ? "Cuatro pasos, de la primera plática a la capacitación." : "Four steps, from the first conversation to training." }) +
       section({ body: ledger(es
         ? [["Conversación", "Nos escribes por WhatsApp. Platicamos de tu operación y, si hace falta, vamos a verla."], ["Propuesta", "Te mandamos por escrito qué vamos a construir, en qué orden y cuánto cuesta."], ["Construcción", "Te enseñamos avances seguido. Tú decides antes de seguir."], ["Capacitación y soporte", "Entrenamos a tu equipo y nos quedamos contigo después de entregar."]]
         : [["Conversation", "You message us on WhatsApp. We talk about your operation and, if needed, come see it."], ["Proposal", "We send in writing what we'll build, in what order and what it costs."], ["Build", "We show you progress often. You decide before we move on."], ["Training and support", "We train your team and stay with you after delivery."]], { h: "h2" }) }) +

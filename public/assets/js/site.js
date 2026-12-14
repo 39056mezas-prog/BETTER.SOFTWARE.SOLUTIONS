@@ -90,21 +90,6 @@
     update();
   } else if (sticky) { sticky.classList.add("show"); }
 
-  // 3D ring: only on capable devices, never with reduced motion or data saver.
-  var host = document.querySelector("[data-ring3d]");
-  if (host && !reduce && window.matchMedia("(min-width: 768px)").matches) {
-    var conn = navigator.connection || {};
-    var weak = conn.saveData || /2g/.test(conn.effectiveType || "") ||
-      (navigator.deviceMemory && navigator.deviceMemory < 4) ||
-      (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4);
-    if (!weak) {
-      var load = function () {
-        import("/assets/js/ring3d.js").then(function (m) { m.mountRing(host); }).catch(function () {});
-      };
-      if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 2500 });
-      else setTimeout(load, 1200);
-    }
-  }
 })();
 
 
