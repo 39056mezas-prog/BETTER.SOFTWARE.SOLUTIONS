@@ -680,3 +680,9 @@ img.plate { background: #0d0d0f; padding: 0.55rem 1rem; border-radius: 0.75rem; 
 .hero-grid { grid-template-columns: 1fr; }
 .hero h1 { max-width: 14ch; font-size: clamp(2.9rem, 8vw, 6.4rem); }
 .hero .lead { max-width: 38em; }
+
+/* New BSS logo (PNG mask, follows currentColor) */
+.logo-mark { display: block; height: 38px; aspect-ratio: 1000 / 295; background: currentColor; -webkit-mask: url(/assets/img/bss-logo.png) center / contain no-repeat; mask: url(/assets/img/bss-logo.png) center / contain no-repeat; }
+.site-footer .logo-mark { height: 44px; }
+@media (max-width: 767px) { .logo-mark { height: 32px; } }
+@media (forced-colors: active) { .logo-mark { background: CanvasText; } }

@@ -72,18 +72,10 @@ export const ICON = {
   chat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5 5.3 15A8 8 0 1 1 9 18.7Z"/><path d="M9 10.5h6M9 13.5h4"/></svg>`,
 };
 
-// Redrawn BSS logo (SVG). Letters use currentColor so the dark version turns white; ring stays gray.
-export const logo = (title = "BSS, Better Software Solutions") => `
-<svg viewBox="0 0 440 120" role="img" aria-label="${title}">
-  <g font-family="Geist, 'Plus Jakarta Sans', Arial, sans-serif" font-weight="800">
-    <text x="2" y="93" font-size="98" letter-spacing="-5" fill="currentColor">BSS</text>
-  </g>
-  <ellipse cx="108" cy="60" rx="104" ry="34" transform="rotate(-30 108 60)" fill="none" stroke="#838386" stroke-width="7"/>
-  <g font-family="Geist, 'Plus Jakarta Sans', Arial, sans-serif" font-weight="700" fill="var(--wm, #575757)">
-    <text x="240" y="54" font-size="24" textLength="196" lengthAdjust="spacingAndGlyphs">BETTER SOFTWARE</text>
-    <text x="240" y="90" font-size="36" textLength="196" lengthAdjust="spacingAndGlyphs">SOLUTIONS</text>
-  </g>
-</svg>`;
+// BSS logo (Dec 2026): one transparent PNG used as a CSS mask, so it takes the text color
+// (black in the header, white in the footer).
+export const logo = (title = "BSS, Better Software Solutions") =>
+  `<span class="logo-mark" role="img" aria-label="${title}"></span>`;
 
 export const btn = (href, label, cls = "") => {
   const lang = /[?&]text=Hi/.test(href) ? "en" : "es";
@@ -148,7 +140,8 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:locale:alternate" content="${lang === "es" ? "en_US" : "es_MX"}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f3ec">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/img/icon-512.png" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
