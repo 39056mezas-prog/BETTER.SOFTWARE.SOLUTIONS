@@ -4,7 +4,6 @@ import { mkdirSync, writeFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { layout, ROUTES, SITE } from "./src/layout.mjs";
-import { slotReport } from "./src/clients.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, "public");
@@ -62,4 +61,3 @@ writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SI
 console.log(`Built ${written.length} pages:`);
 for (const w of written) console.log(`  ${w.lang}  ${w.path}`);
 
-console.log("\nClient assets (drop files in public/assets/clients/<slug>/, then rebuild):\n" + slotReport());

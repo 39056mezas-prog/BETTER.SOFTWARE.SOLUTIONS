@@ -28,18 +28,15 @@ export const wa = (lang, key = "default") =>
 export const ROUTES = {
   home: { es: "/", en: "/en/" },
   solutions: { es: "/soluciones/", en: "/en/solutions/" },
-  cases: { es: "/casos/", en: "/en/cases/" },
-  seafood: { es: "/pesqueras/", en: "/en/seafood/" },
+  portfolio: { es: "/portafolio/", en: "/en/portfolio/" },
   process: { es: "/como-trabajamos/", en: "/en/how-we-work/" },
-  robot: { es: "/robot-clasificador/", en: "/en/sorting-robot/" },
-  about: { es: "/nosotros/", en: "/en/about/" },
   contact: { es: "/contacto/", en: "/en/contact/" },
   privacy: { es: "/aviso-de-privacidad/", en: "/en/privacy/" },
 };
 
 const NAV = {
-  es: [["solutions", "Soluciones"], ["cases", "Casos"], ["seafood", "Pesqueras"], ["robot", "Robot"], ["about", "Nosotros"], ["contact", "Contacto"]],
-  en: [["solutions", "Solutions"], ["cases", "Cases"], ["seafood", "Seafood"], ["robot", "Robot"], ["about", "About"], ["contact", "Contact"]],
+  es: [["solutions", "Soluciones"], ["portfolio", "Portafolio"], ["process", "Cómo trabajamos"], ["contact", "Contacto"]],
+  en: [["solutions", "Solutions"], ["portfolio", "Portfolio"], ["process", "How we work"], ["contact", "Contact"]],
 };
 
 const T = {
@@ -83,7 +80,7 @@ export const btn = (href, label, cls = "") => {
   return `<a class="btn ${cls}" href="${href}" target="_blank" rel="noopener">${label}${sr}<span class="ic">${ICON.arrow}</span></a>`;
 };
 
-export function layout({ lang, key, title, description, body, schema = [], noindex = false }) {
+export function layout({ lang, key, title, description, body, schema = [], noindex = false, css = [], js = [] }) {
   const t = T[lang];
   const other = lang === "es" ? "en" : "es";
   const path = ROUTES[key][lang];
@@ -147,6 +144,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css">
+${css.map((h) => `<link rel="stylesheet" href="${h}">`).join("\n")}
 ${ld}
 </head>
 <body>
@@ -175,7 +173,7 @@ ${body}
       </div>
       <div>
         <div class="h">${t.pages}</div>
-        <ul>${NAV[lang].map(([k, l]) => `<li><a href="${ROUTES[k][lang]}">${l}</a></li>`).join("")}<li><a href="${ROUTES.process[lang]}">${lang === "es" ? "Cómo trabajamos" : "How we work"}</a></li></ul>
+        <ul>${NAV[lang].map(([k, l]) => `<li><a href="${ROUTES[k][lang]}">${l}</a></li>`).join("")}</ul>
       </div>
       <div>
         <div class="h">${t.contact}</div>
@@ -196,6 +194,7 @@ ${body}
 </footer>
 <a class="wa-sticky" href="${wa(lang)}" target="_blank" rel="noopener">${ICON.chat}${t.cta}</a>
 <script src="/assets/js/site.js" defer></script>
+${js.map((h) => `<script src="${h}" defer></script>`).join("\n")}
 </body>
 </html>`;
 }

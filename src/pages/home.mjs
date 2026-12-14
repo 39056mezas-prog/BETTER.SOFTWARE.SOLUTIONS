@@ -1,6 +1,7 @@
-import { logoWall, siteCarousel } from "../clients.mjs";
 import { wa, btn, ROUTES, ICON } from "../layout.mjs";
 import { ideasForm } from "../blocks.mjs";
+import { heroSection } from "../sections/hero.mjs";
+import { crmDemo } from "../sections/crm.mjs";
 
 const C = {
   es: {
@@ -111,47 +112,14 @@ const C = {
   },
 };
 
-const SITES_T = {
-  es: { title: "Sitios que hemos construido.", hint: "", openLabel: "Abrir sitio", soon: "Próximamente", go: "Ir al sitio", prev: "Sitio anterior", next: "Sitio siguiente", newTab: "(se abre en una pestaña nueva)" },
-  en: { title: "Sites we have built.", hint: "", openLabel: "Open site", soon: "Coming soon", go: "Go to site", prev: "Previous site", next: "Next site", newTab: "(opens in a new tab)" },
-};
 
 export function home(lang) {
   const c = C[lang];
-  const demoData = JSON.stringify({ labels: c.labels, lots: c.lots }).replace(/</g, "\\u003c");
+  const es = lang === "es";
   const body = `
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div class="reveal">
-        <p class="hero-eyebrow"><b>BSS</b> · ${c.eyebrow}</p>
-        <h1>${c.h1}</h1>
-        <p class="lead">${c.sub}</p>
-        <div class="hero-actions" data-hero-cta><a class="btn" href="#ideas">${c.heroCta}<span class="ic">${ICON.arrow.replace('d="M7 17 17 7M8 7h9v9"', 'd="M12 5v14M6 13l6 6 6-6"')}</span></a><a class="link-arrow" href="${wa(lang)}" target="_blank" rel="noopener">${c.cta}</a></div>
-      </div>
-    </div>
-  </div>
-</section>
+${heroSection(lang)}
 
-<section class="section dark" aria-labelledby="demo-h">
-  <div class="wrap">
-    <div class="demo-head reveal">
-      <div>
-        <p class="label accent">${c.demoEyebrow}</p>
-        <h2 id="demo-h">${c.demoH}</h2>
-      </div>
-      <p class="lead">${c.demoP}</p>
-    </div>
-    <div class="core demo reveal" data-demo>
-      <script type="application/json">${demoData}</script>
-      <ul class="lots" role="tablist" aria-label="${c.demoListLabel}">
-        ${c.lots.map((l, i) => `<li role="presentation"><button class="lot-btn" role="tab" id="lot-tab-${i}" aria-controls="lot-panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">
-          <span class="lot-id">${l.id}</span><span class="lot-sub">${l.state}</span></button></li>`).join("")}
-      </ul>
-      <div class="lot-detail" id="lot-panel" role="tabpanel" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
+${crmDemo(lang)}
 
 ${ideasForm(lang)}
 
@@ -159,41 +127,19 @@ ${ideasForm(lang)}
   <div class="wrap">
     <h2 id="offers-h" class="reveal" style="margin-bottom:clamp(2.5rem,6vw,4rem)">${c.offersH}</h2>
     <div class="offers">
-      ${c.offers.map((o, i) => `<article class="offer reveal"><h3>${o[1]}</h3><p>${o[2]}</p></article>`).join("")}
+      ${c.offers.map((o) => `<article class="offer reveal"><h3>${o[1]}</h3><p>${o[2]}</p></article>`).join("")}
     </div>
     <p class="reveal" style="margin-top:clamp(2.5rem,6vw,3.5rem)"><a class="link-arrow" href="${ROUTES.solutions[lang]}">${c.allSolutions}</a></p>
   </div>
 </section>
 
-${siteCarousel(lang, SITES_T[lang])}
-
-<section class="section soft" aria-labelledby="case-h">
+<section class="section soft" aria-labelledby="pf-h">
   <div class="wrap narrow reveal">
-    <p class="label">${c.caseEyebrow}</p>
-    <h2 id="case-h">${c.caseH}</h2>
-    <p class="lead" style="margin-top:1.5rem">${c.caseP}</p>
-    <ol class="case-flow" aria-label="${lang === "es" ? "Flujo del lote" : "Lot flow"}">${c.flow.map((f) => `<li>${f[0]}<span>${f[1]}</span></li>`).join("")}</ol>
-    <p style="margin-top:2rem"><a class="link-arrow" href="${ROUTES.cases[lang]}#propesa">${c.caseLink}</a></p>
+    <h2 id="pf-h">${es ? "Negocios que ya dejaron el papel." : "Businesses that already left paper behind."}</h2>
+    <p class="lead" style="margin-top:1.5rem">${es ? "Una exportadora de langosta, una yarda de autos, un club deportivo. Mira qué tenían antes y qué cambió." : "A lobster exporter, a car lot, a sports club. See what they had before and what changed."}</p>
+    <a class="link-arrow" href="${ROUTES.portfolio[lang]}">${es ? "Ver el portafolio" : "See the portfolio"}</a>
   </div>
 </section>
-
-<section class="section dark" aria-labelledby="robot-h">
-  <div class="wrap robot">
-    <div class="reveal">
-      <p class="label accent">${c.robotEyebrow}</p>
-      <h2 id="robot-h">${c.robotH}</h2>
-      <p class="lead" style="margin-top:1.5rem">${c.robotP}</p>
-      <a class="link-arrow" href="${ROUTES.robot[lang]}">${c.robotLink}</a>
-    </div>
-    <figure class="ranges reveal">
-      ${c.ranges.map((r) => `<div class="range-row${r[3] ? " hl" : ""}"><span>${r[0]}</span><span class="range-track"><span class="range-fill" style="left:${r[1]}%;right:${100 - r[2]}%"></span></span></div>`).join("")}
-      <div class="scale" aria-hidden="true">${Array.from({ length: 21 }, (_, i) => `<i${i % 5 === 0 ? ' class="major"' : ""}></i>`).join("")}</div>
-      <figcaption class="concept">${c.concept}</figcaption>
-    </figure>
-  </div>
-</section>
-
-${logoWall(lang, lang === "es" ? "Empresas con las que hemos trabajado" : "Companies we have worked with")}
 
 <section class="section" aria-labelledby="local-h">
   <div class="wrap local">
@@ -201,7 +147,7 @@ ${logoWall(lang, lang === "es" ? "Empresas con las que hemos trabajado" : "Compa
       <h2 id="local-h">${c.localH}</h2>
       <p class="lead" style="margin-top:1.5rem">${c.localP}</p>
     </div>
-    <ul class="local-list reveal">${c.localList.map((x, i) => `<li>${x}</li>`).join("")}</ul>
+    <ul class="local-list reveal">${c.localList.map((x) => `<li>${x}</li>`).join("")}</ul>
   </div>
 </section>
 
@@ -212,5 +158,5 @@ ${logoWall(lang, lang === "es" ? "Empresas con las que hemos trabajado" : "Compa
     ${btn(wa(lang), c.cta)}
   </div>
 </section>`;
-  return { key: "home", title: c.title, description: c.description, body };
+  return { key: "home", title: c.title, description: c.description, body, css: ["/assets/css/hero.css", "/assets/css/crm.css"], js: ["/assets/js/hero.js", "/assets/js/crm.js"] };
 }

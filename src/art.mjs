@@ -104,3 +104,41 @@ export const robotArt = (lang = "es") => `<figure class="art art-robot" role="im
   ${robotShapes[lang]}
 </svg>
 <figcaption>${lang === "es" ? "Detalle de la charola que pesa y voltea cada pieza hacia su grupo. Boceto, en desarrollo." : "Detail of the tray that weighs each piece and tips it toward its group. Sketch, in development."}</figcaption></figure>`;
+
+/* ---------------- Robot ---------------- */
+export const robotDiagram = (lang) => {
+  const es = lang === "es";
+  const bins = es ? ["Chica", "Mediana", "Grande"] : ["Small", "Medium", "Large"];
+  const yr = es ? "tu rango" : "your range";
+  return `<figure class="robot-diagram reveal">
+  <svg class="d-h" viewBox="0 0 640 300" role="img" aria-label="${es ? "Diagrama conceptual: las piezas pasan por una medición y salen a tres grupos según los rangos del usuario." : "Concept diagram: pieces pass a measurement and exit to three groups by the user's ranges."}">
+    <defs>
+      <path id="p-a" d="M20 150 H300 C360 150 380 60 440 60 H560"/>
+      <path id="p-b" d="M20 150 H560"/>
+      <path id="p-c" d="M20 150 H300 C360 150 380 240 440 240 H560"/>
+    </defs>
+    <g fill="none" stroke="currentColor" stroke-width="1" opacity="0.5">
+      <use href="#p-a"/><use href="#p-b"/><use href="#p-c"/>
+    </g>
+    <g stroke="currentColor" stroke-width="1" fill="none">
+      <rect x="196" y="112" width="70" height="76" rx="6"/>
+    </g>
+    <text x="231" y="104" text-anchor="middle" class="d-label">${es ? "medición" : "measure"}</text>
+    ${bins.map((b, i) => `<g transform="translate(566 ${[60, 150, 240][i]})"><rect x="0" y="-22" width="64" height="44" rx="6" fill="none" stroke="currentColor"/><text x="32" y="-2" text-anchor="middle" class="d-bin">${b}</text><text x="32" y="13" text-anchor="middle" class="d-label">${yr}</text></g>`).join("")}
+    <circle class="piece piece-a" r="7"/>
+    <circle class="piece piece-b" r="10"/>
+    <circle class="piece piece-c" r="13"/>
+  </svg>
+  <svg class="d-v" viewBox="0 0 320 470" role="img" aria-label="${es ? "Diagrama conceptual vertical." : "Vertical concept diagram."}">
+    <g fill="none" stroke="currentColor" stroke-width="1" opacity="0.5">
+      <path d="M160 10 V230 C160 300 55 300 55 360 V400"/><path d="M160 10 V400"/><path d="M160 10 V230 C160 300 265 300 265 360 V400"/>
+    </g>
+    <rect x="125" y="90" width="70" height="76" rx="6" fill="none" stroke="currentColor"/>
+    <text x="205" y="132" class="d-label">${es ? "medición" : "measure"}</text>
+    ${bins.map((b, i) => `<g transform="translate(${[55, 160, 265][i]} 400)"><rect x="-44" y="0" width="88" height="52" rx="6" fill="none" stroke="currentColor"/><text x="0" y="22" text-anchor="middle" class="d-bin">${b}</text><text x="0" y="40" text-anchor="middle" class="d-label">${yr}</text></g>`).join("")}
+    <circle class="piece pv-a" r="7"/><circle class="piece pv-b" r="10"/><circle class="piece pv-c" r="13"/>
+  </svg>
+  <figcaption class="concept">${es ? "Concepto · ilustración. No representa velocidad ni precisión reales." : "Concept · illustration. Does not represent real speed or accuracy."}</figcaption>
+</figure>`;
+};
+

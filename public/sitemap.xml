@@ -15,34 +15,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bettersoftwaresolutions.org/"/>
   </url>
   <url>
-    <loc>https://bettersoftwaresolutions.org/nosotros/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="es-MX" href="https://bettersoftwaresolutions.org/nosotros/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bettersoftwaresolutions.org/en/about/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bettersoftwaresolutions.org/nosotros/"/>
-  </url>
-  <url>
-    <loc>https://bettersoftwaresolutions.org/en/about/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="es-MX" href="https://bettersoftwaresolutions.org/nosotros/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bettersoftwaresolutions.org/en/about/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bettersoftwaresolutions.org/nosotros/"/>
-  </url>
-  <url>
-    <loc>https://bettersoftwaresolutions.org/casos/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="es-MX" href="https://bettersoftwaresolutions.org/casos/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bettersoftwaresolutions.org/en/cases/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bettersoftwaresolutions.org/casos/"/>
-  </url>
-  <url>
-    <loc>https://bettersoftwaresolutions.org/en/cases/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="es-MX" href="https://bettersoftwaresolutions.org/casos/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bettersoftwaresolutions.org/en/cases/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bettersoftwaresolutions.org/casos/"/>
-  </url>
-  <url>
     <loc>https://bettersoftwaresolutions.org/contacto/</loc>
     <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://bettersoftwaresolutions.org/contacto/"/>
@@ -85,34 +57,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bettersoftwaresolutions.org/como-trabajamos/"/>
   </url>
   <url>
-    <loc>https://bettersoftwaresolutions.org/robot-clasificador/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="es-MX" href="https://bettersoftwaresolutions.org/robot-clasificador/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bettersoftwaresolutions.org/en/sorting-robot/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bettersoftwaresolutions.org/robot-clasificador/"/>
-  </url>
-  <url>
-    <loc>https://bettersoftwaresolutions.org/en/sorting-robot/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="es-MX" href="https://bettersoftwaresolutions.org/robot-clasificador/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bettersoftwaresolutions.org/en/sorting-robot/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bettersoftwaresolutions.org/robot-clasificador/"/>
-  </url>
-  <url>
-    <loc>https://bettersoftwaresolutions.org/pesqueras/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="es-MX" href="https://bettersoftwaresolutions.org/pesqueras/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bettersoftwaresolutions.org/en/seafood/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bettersoftwaresolutions.org/pesqueras/"/>
-  </url>
-  <url>
-    <loc>https://bettersoftwaresolutions.org/en/seafood/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="es-MX" href="https://bettersoftwaresolutions.org/pesqueras/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bettersoftwaresolutions.org/en/seafood/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bettersoftwaresolutions.org/pesqueras/"/>
-  </url>
-  <url>
     <loc>https://bettersoftwaresolutions.org/soluciones/</loc>
     <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://bettersoftwaresolutions.org/soluciones/"/>
@@ -125,5 +69,19 @@
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://bettersoftwaresolutions.org/soluciones/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bettersoftwaresolutions.org/en/solutions/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bettersoftwaresolutions.org/soluciones/"/>
+  </url>
+  <url>
+    <loc>https://bettersoftwaresolutions.org/portafolio/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://bettersoftwaresolutions.org/portafolio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bettersoftwaresolutions.org/en/portfolio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bettersoftwaresolutions.org/portafolio/"/>
+  </url>
+  <url>
+    <loc>https://bettersoftwaresolutions.org/en/portfolio/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://bettersoftwaresolutions.org/portafolio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bettersoftwaresolutions.org/en/portfolio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bettersoftwaresolutions.org/portafolio/"/>
   </url>
 </urlset>
