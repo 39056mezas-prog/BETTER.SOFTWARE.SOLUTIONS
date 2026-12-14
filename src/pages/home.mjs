@@ -1,14 +1,16 @@
 import { logoWall, siteCarousel } from "../clients.mjs";
-import { wa, btn, ROUTES } from "../layout.mjs";
+import { wa, btn, ROUTES, ICON } from "../layout.mjs";
+import { ideasForm } from "../blocks.mjs";
 
 const C = {
   es: {
-    title: "BSS · Sistemas, apps y sitios web para empresas en Ensenada y México",
-    description: "Deja el Excel y el papel. Hacemos apps de procesos, sitios web y agentes de venta con IA para empresas mexicanas, empezando por la industria pesquera de Baja California.",
-    eyebrow: "Software y diseño · Ensenada, Baja California",
-    h1: "¿Tu empresa depende de un Excel?",
-    sub: "Hacemos sistemas a la medida para que todo tu equipo vea lo mismo, en tiempo real.",
+    title: "BSS · Saca el papel de tu negocio: sistemas, apps y sitios web",
+    description: "Llevamos procesos modernos a negocios tradicionales. Lo que hoy haces en papel, libretas o Excel, lo convertimos en sistemas digitales. Cuéntanos de tu negocio y te proponemos ideas.",
+    eyebrow: "Procesos modernos para negocios tradicionales",
+    h1: "Saca el papel de tu negocio.",
+    sub: "Lo que hoy haces en libretas, papeles o Excel, lo convertimos en sistemas digitales que todo tu equipo usa. ¿No sabes qué se puede hacer? Cuéntanos de tu negocio y te mostramos cómo.",
     cta: "Escríbenos por WhatsApp",
+    heroCta: "Cuéntanos de tu negocio",
     second: "Ver casos",
         demoEyebrow: "Demo · datos de ejemplo",
     demoH: "Así se ve un lote, de la entrada al embarque.",
@@ -51,16 +53,17 @@ const C = {
     localH: "Estamos aquí, en Ensenada.",
     localP: "Visitamos tu planta, entendemos cómo trabajas y construimos sobre eso. Si algo falla, nos escribes y te contestamos.",
     localList: ["Vamos a tu planta o a tu oficina.", "Hablamos tu idioma y conocemos la región.", "Lo que acordamos, va por escrito."],
-    closeH: "Cuéntanos cómo trabajas hoy.",
-    closeP: "Una conversación por WhatsApp basta para empezar.",
+    closeH: "Evolucionemos los sistemas de tu negocio.",
+    closeP: "Cuéntanos cómo trabajas hoy. Una conversación por WhatsApp basta para empezar.",
   },
   en: {
-    title: "BSS · Systems, apps and websites for businesses in Mexico and the US",
-    description: "Leave spreadsheets and paper behind. We build process apps, websites and AI sales agents for businesses in Mexico and the US, starting with the Baja California seafood industry.",
-    eyebrow: "Software and design · Ensenada, Baja California",
-    h1: "Does your company run on one spreadsheet?",
-    sub: "We build custom systems so your whole team sees the same thing, in real time.",
+    title: "BSS · Take the paper out of your business: systems, apps and websites",
+    description: "We bring modern processes to traditional businesses in Mexico and the US. What you do today on paper, in notebooks or spreadsheets, we turn into digital systems. Tell us about your business and we'll suggest ideas.",
+    eyebrow: "Modern processes for traditional businesses",
+    h1: "Take the paper out of your business.",
+    sub: "What you track today in notebooks, paperwork or spreadsheets, we turn into digital systems your whole team uses. Not sure what's possible? Tell us about your business and we'll show you how.",
     cta: "Message us on WhatsApp",
+    heroCta: "Tell us about your business",
     second: "See our work",
         demoEyebrow: "Demo · sample data",
     demoH: "Follow one lot from intake to shipment.",
@@ -103,8 +106,8 @@ const C = {
     localH: "We're here, in Ensenada.",
     localP: "We visit your plant, learn how you work and build on that. If something breaks, message us and we answer.",
     localList: ["We come to your plant or office.", "We work in English and Spanish, on both sides of the border.", "What we agree goes in writing."],
-    closeH: "Tell us how you work today.",
-    closeP: "One WhatsApp conversation is enough to start.",
+    closeH: "Let's bring your business systems up to date.",
+    closeP: "Tell us how you work today. One WhatsApp conversation is enough to start.",
   },
 };
 
@@ -134,7 +137,7 @@ export function home(lang) {
         <p class="hero-eyebrow"><b>BSS</b> · ${c.eyebrow}</p>
         <h1>${c.h1}</h1>
         <p class="lead">${c.sub}</p>
-        <div class="hero-actions" data-hero-cta>${btn(wa(lang), c.cta)}<a class="link-arrow" href="${ROUTES.cases[lang]}">${c.second}</a></div>
+        <div class="hero-actions" data-hero-cta><a class="btn" href="#ideas">${c.heroCta}<span class="ic">${ICON.arrow.replace('d="M7 17 17 7M8 7h9v9"', 'd="M12 5v14M6 13l6 6 6-6"')}</span></a><a class="link-arrow" href="${wa(lang)}" target="_blank" rel="noopener">${c.cta}</a></div>
       </div>
       <div class="hero-visual" data-ring3d>${engraving}${ringSvg}</div>
     </div>
@@ -160,6 +163,8 @@ export function home(lang) {
     </div>
   </div>
 </section>
+
+${ideasForm(lang)}
 
 <section class="section" aria-labelledby="offers-h">
   <div class="wrap">

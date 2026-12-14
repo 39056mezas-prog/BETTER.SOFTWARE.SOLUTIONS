@@ -1,5 +1,5 @@
 import { wa, btn, ROUTES, PHONE_DISPLAY, PRIVACY_EMAIL } from "../layout.mjs";
-import { pageHero, ledger, bullets, section, ctaBand, confirm } from "../blocks.mjs";
+import { pageHero, ledger, bullets, section, ctaBand, confirm, ideasForm } from "../blocks.mjs";
 import { lobsterArt, robotArt } from "../art.mjs";
 import { CLIENTS, clientsOf, gallery, logoOf, brandCard, siteCarousel } from "../clients.mjs";
 
@@ -240,7 +240,8 @@ export function contact(lang) {
         <div><dt>${es ? "Ubicación" : "Location"}</dt><dd>Ensenada, Baja California, ${es ? "México" : "Mexico"}</dd></div>
         <div><dt>${es ? "Horario" : "Hours"}</dt><dd>${es ? "24 horas" : "24 hours"}</dd></div>
         <div><dt>${es ? "Privacidad" : "Privacy"}</dt><dd><a href="mailto:${PRIVACY_EMAIL}">${PRIVACY_EMAIL}</a> · <a href="${ROUTES.privacy[lang]}">${es ? "Aviso de privacidad" : "Privacy notice"}</a></dd></div>
-      </dl>` }),
+      </dl>` }) +
+      ideasForm(lang),
   };
 }
 

@@ -78,7 +78,7 @@
   var sticky = document.querySelector(".wa-sticky");
   if (sticky && "IntersectionObserver" in window) {
     var heroCta = document.querySelector("[data-hero-cta]");
-    var ends = document.querySelectorAll("[data-closing], .site-footer");
+    var ends = document.querySelectorAll("[data-closing], .site-footer, [data-ideas]");
     var heroVisible = !!heroCta, endVisible = 0;
     var update = function () { sticky.classList.toggle("show", !heroVisible && endVisible === 0); };
     if (heroCta) new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; update(); }).observe(heroCta);
@@ -192,5 +192,21 @@
     stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
     window.addEventListener("resize", layout);
     layout();
+  });
+})();
+
+/* "Tell us about your business" form: compose a WhatsApp message from the fields. Nothing is stored. */
+(function () {
+  "use strict";
+  document.querySelectorAll("[data-ideas]").forEach(function (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      var m = JSON.parse(form.getAttribute("data-msg"));
+      var v = function (n) { return (form.elements[n].value || "").trim(); };
+      var lines = [m.intro, m.biz + ": " + v("biz"), m.paper + ": " + v("text")];
+      if (v("q")) lines.push(m.q + ": " + v("q"));
+      window.open(form.action + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+    });
   });
 })();
