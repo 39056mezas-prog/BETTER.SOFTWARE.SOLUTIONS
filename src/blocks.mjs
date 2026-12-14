@@ -17,10 +17,10 @@ export const pageHero = ({ label, h1, lead, ctaLang, ctaKey = "default", ctaText
 };
 
 // A ruled ledger of items: [title, text]
-export const ledger = (items, { numerals = true } = {}) => `
-<ol class="ledger">
-  ${items.map((it, i) => `<li class="reveal">${numerals ? `<span class="numeral">${ROMAN[i]}</span>` : ""}<div><h3>${it[0]}</h3>${it[1] ? `<p>${it[1]}</p>` : ""}${it[2] || ""}</div></li>`).join("")}
-</ol>`;
+export const ledger = (items, { numerals = true, h = "h3" } = {}) => `
+<${numerals ? "ol" : "ul"} class="ledger${numerals ? "" : " plain"}">
+  ${items.map((it, i) => `<li class="reveal">${numerals ? `<span class="numeral">${ROMAN[i]}</span>` : ""}<div><${h} class="ledger-h">${it[0]}</${h}>${it[1] ? `<p>${it[1]}</p>` : ""}${it[2] || ""}</div></li>`).join("")}
+</${numerals ? "ol" : "ul"}>`;
 
 export const bullets = (items) => `<ul class="plain-list">${items.map((x) => `<li>${x}</li>`).join("")}</ul>`;
 
@@ -42,4 +42,5 @@ export const ctaBand = ({ lang, key = "default", title, text, button }) => `
   </div>
 </section>`;
 
-export const confirm = (txt = "CONFIRM") => `<span class="confirm">${txt}</span>`;
+// Facts still to approve are never shown on the public site. Set SHOW_CONFIRM=1 to see them in a local build.
+export const confirm = (txt = "CONFIRM") => (process.env.SHOW_CONFIRM ? `<span class="confirm">${txt}</span>` : "");

@@ -48,13 +48,16 @@ export const logoWall = (lang, title) => {
 </div></section>`;
 };
 
+// Brand cards show only BSS deliverables: the logo and, when there is one, the site screenshot.
+// The work-N photos in brand folders show the clients' own trades, so they stay out until BSS deliverables replace them.
 export const brandCard = (c, lang) => {
   const logo = logoOf(c.slug);
+  const site = find(c.slug, "site");
   return `<article class="brand-card reveal" id="${c.slug}">
   ${logo ? `<img class="brand-logo${c.plate ? " plate" : ""}" src="${logo}" alt="${nameOf(c, lang)}" loading="lazy" decoding="async">` : ""}
   <h3>${nameOf(c, lang)}</h3>
   <p class="role">${c.role[lang]}</p>
-  ${gallery(c, lang)}
+  ${site ? `<img class="brand-site" src="${site}" alt="${lang === "es" ? "Sitio web de" : "Website for"} ${nameOf(c, lang)}" loading="lazy" decoding="async">` : ""}
 </article>`;
 };
 
@@ -100,16 +103,16 @@ export function siteCarousel(lang, t) {
   }).join("");
   const dots = panels.map((_, i) => `<button type="button" class="dot" aria-label="${t.go} ${i + 1}"></button>`).join("");
   return `<section class="sites dark" data-sites aria-roledescription="carousel" aria-labelledby="sites-h">
-  <div class="wrap sites-head"><h2 id="sites-h">${t.title}</h2><p class="sites-hint">${t.hint}</p></div>
+  <div class="wrap sites-head"><h2 id="sites-h">${t.title}</h2>${t.hint ? `<p class="sites-hint">${t.hint}</p>` : ""}</div>
   <div class="sites-stage" tabindex="0" aria-label="${t.title}">
     <ul class="sites-ring" role="list">${items}</ul>
-    <button type="button" class="nav prev glass" data-prev aria-label="${t.prev}">${ICON_PREV}</button>
-    <button type="button" class="nav next glass" data-next aria-label="${t.next}">${ICON_NEXT}</button>
+    <button type="button" class="sites-arrow prev glass" data-prev aria-label="${t.prev}">${ICON_PREV}</button>
+    <button type="button" class="sites-arrow next glass" data-next aria-label="${t.next}">${ICON_NEXT}</button>
   </div>
   <div class="sites-foot">
     <div class="dots" role="group">${dots}</div>
     <p class="count" data-count aria-live="polite"></p>
-    <a class="sites-now glass" data-active-link data-soon="${t.soon}" href="#" target="_blank" rel="noopener"><span class="t"><b data-active-name></b><small data-active-domain></small></span><span class="go"><span data-go-label>${t.openLabel}</span>${ICON_OUT}</span></a>
+    <a class="sites-now glass" data-active-link data-soon="${t.soon}" href="#" target="_blank" rel="noopener"><span class="t"><b data-active-name></b><small data-active-domain></small></span><span class="go"><span data-go-label>${t.openLabel}</span>${ICON_OUT}<span class="sr-only"> ${t.newTab}</span></span></a>
   </div>
 </section>`;
 }

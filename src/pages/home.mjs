@@ -5,13 +5,12 @@ const C = {
   es: {
     title: "BSS · Sistemas, apps y sitios web para empresas en Ensenada y México",
     description: "Deja el Excel y el papel. Hacemos apps de procesos, sitios web y agentes de venta con IA para empresas mexicanas, empezando por la industria pesquera de Baja California.",
-    eyebrow: "Ensenada, Baja California",
+    eyebrow: "Software y diseño · Ensenada, Baja California",
     h1: "¿Tu empresa depende de un Excel?",
     sub: "Hacemos sistemas a la medida para que todo tu equipo vea lo mismo, en tiempo real.",
     cta: "Escríbenos por WhatsApp",
     second: "Ver casos",
-    meta: ["Apps de procesos", "Sitios web y 3D", "CRM y agentes con IA", "Robótica"],
-    demoEyebrow: "Demo · datos de ejemplo",
+        demoEyebrow: "Demo · datos de ejemplo",
     demoH: "Así se ve un lote, de la entrada al embarque.",
     demoP: "Toca un lote y mira su historial. Tu equipo lo ve igual en tablet o en computadora.",
     demoBar: "Rastreo de lotes",
@@ -19,13 +18,13 @@ const C = {
     demoListLabel: "Lotes de ejemplo",
     labels: { origin: "Origen", units: "Cajas", dest: "Destino" },
     lots: [
-      { id: "LT-0418", product: "Producto vivo · ejemplo A", origin: "Cooperativa Norte", units: "42", dest: "Embarque 7", at: 2, state: "En almacén",
+      { id: "LT-0418", product: "Langosta roja viva", origin: "Cooperativa Norte", units: "42", dest: "Embarque 7", at: 2, state: "En almacén",
         steps: [["Recepción", "08:10"], ["Clasificación", "09:25"], ["En almacén", "10:02"], ["Asignado a pedido", ""], ["Embarcado", ""]] },
-      { id: "LT-0417", product: "Producto congelado · ejemplo B", origin: "Planta 2", units: "120", dest: "Pedido 311", at: 3, state: "Asignado",
+      { id: "LT-0417", product: "Pulpo congelado", origin: "Planta 2", units: "120", dest: "Pedido 311", at: 3, state: "Asignado",
         steps: [["Recepción", "Ayer 15:40"], ["Clasificación", "Ayer 16:30"], ["En almacén", "Ayer 17:05"], ["Asignado a pedido", "07:45"], ["Embarcado", ""]] },
-      { id: "LT-0415", product: "Producto vivo · ejemplo C", origin: "Cooperativa Sur", units: "36", dest: "Embarque 6", at: 4, state: "Embarcado",
+      { id: "LT-0415", product: "Langosta roja viva", origin: "Cooperativa Sur", units: "36", dest: "Embarque 6", at: 4, state: "Embarcado",
         steps: [["Recepción", "Lun 07:55"], ["Clasificación", "Lun 09:10"], ["En almacén", "Lun 09:40"], ["Asignado a pedido", "Lun 13:20"], ["Embarcado", "Lun 18:05"]] },
-      { id: "LT-0412", product: "Producto fresco · ejemplo D", origin: "Planta 1", units: "18", dest: "Tienda local", at: 0, state: "Recepción",
+      { id: "LT-0412", product: "Erizo fresco", origin: "Planta 1", units: "18", dest: "Tienda local", at: 0, state: "Recepción",
         steps: [["Recepción", "10:31"], ["Clasificación", ""], ["En almacén", ""], ["Asignado a pedido", ""], ["Embarcado", ""]] },
     ],
     offersH: "Qué hacemos",
@@ -35,7 +34,7 @@ const C = {
       ["03", "CRM y agente de ventas con IA", "Responde en WhatsApp y Messenger, y no pierde ningún contacto."],
     ],
     mini: [["Lotes", "Recepción → Embarque"], ["Inventario", "En tiempo real"], ["Pedidos", "Por cliente"], ["Finanzas", "Por lote"]],
-    allSolutions: "Ver todas las soluciones",
+    allSolutions: "Ver las cinco soluciones",
     caseEyebrow: "Caso destacado",
     caseH: "PROPESA sigue cada lote de langosta, de la recepción al embarque.",
     caseP: "Exportadora de langosta roja viva en Ensenada. Su equipo usa nuestra app en tablets y computadoras todos los días.",
@@ -56,29 +55,28 @@ const C = {
     closeP: "Una conversación por WhatsApp basta para empezar.",
   },
   en: {
-    title: "BSS · Systems, apps and websites for companies in Mexico",
-    description: "Leave spreadsheets and paper behind. We build process apps, websites and AI sales agents for Mexican companies, starting with the Baja California seafood industry.",
-    eyebrow: "Ensenada, Baja California",
+    title: "BSS · Systems, apps and websites for businesses in Mexico and the US",
+    description: "Leave spreadsheets and paper behind. We build process apps, websites and AI sales agents for businesses in Mexico and the US, starting with the Baja California seafood industry.",
+    eyebrow: "Software and design · Ensenada, Baja California",
     h1: "Does your company run on one spreadsheet?",
     sub: "We build custom systems so your whole team sees the same thing, in real time.",
     cta: "Message us on WhatsApp",
     second: "See our work",
-    meta: ["Process apps", "Websites and 3D", "CRM and AI agents", "Robotics"],
-    demoEyebrow: "Demo · sample data",
-    demoH: "This is a lot, from intake to shipment.",
+        demoEyebrow: "Demo · sample data",
+    demoH: "Follow one lot from intake to shipment.",
     demoP: "Tap a lot to see its history. Your team sees the same thing on a tablet or a computer.",
     demoBar: "Lot tracking",
     demoTag: "Demo",
     demoListLabel: "Sample lots",
     labels: { origin: "Origin", units: "Boxes", dest: "Destination" },
     lots: [
-      { id: "LT-0418", product: "Live product · sample A", origin: "North co-op", units: "42", dest: "Shipment 7", at: 2, state: "In storage",
+      { id: "LT-0418", product: "Live red lobster", origin: "North co-op", units: "42", dest: "Shipment 7", at: 2, state: "In storage",
         steps: [["Intake", "08:10"], ["Grading", "09:25"], ["In storage", "10:02"], ["Assigned to order", ""], ["Shipped", ""]] },
-      { id: "LT-0417", product: "Frozen product · sample B", origin: "Plant 2", units: "120", dest: "Order 311", at: 3, state: "Assigned",
+      { id: "LT-0417", product: "Frozen octopus", origin: "Plant 2", units: "120", dest: "Order 311", at: 3, state: "Assigned",
         steps: [["Intake", "Yesterday 15:40"], ["Grading", "Yesterday 16:30"], ["In storage", "Yesterday 17:05"], ["Assigned to order", "07:45"], ["Shipped", ""]] },
-      { id: "LT-0415", product: "Live product · sample C", origin: "South co-op", units: "36", dest: "Shipment 6", at: 4, state: "Shipped",
+      { id: "LT-0415", product: "Live red lobster", origin: "South co-op", units: "36", dest: "Shipment 6", at: 4, state: "Shipped",
         steps: [["Intake", "Mon 07:55"], ["Grading", "Mon 09:10"], ["In storage", "Mon 09:40"], ["Assigned to order", "Mon 13:20"], ["Shipped", "Mon 18:05"]] },
-      { id: "LT-0412", product: "Fresh product · sample D", origin: "Plant 1", units: "18", dest: "Local store", at: 0, state: "Intake",
+      { id: "LT-0412", product: "Fresh sea urchin", origin: "Plant 1", units: "18", dest: "Local store", at: 0, state: "Intake",
         steps: [["Intake", "10:31"], ["Grading", ""], ["In storage", ""], ["Assigned to order", ""], ["Shipped", ""]] },
     ],
     offersH: "What we do",
@@ -88,7 +86,7 @@ const C = {
       ["03", "CRM and AI sales agent", "Answers on WhatsApp and Messenger and never loses a lead."],
     ],
     mini: [["Lots", "Intake → Shipment"], ["Inventory", "Real time"], ["Orders", "By client"], ["Finances", "By lot"]],
-    allSolutions: "See all solutions",
+    allSolutions: "See all five solutions",
     caseEyebrow: "Featured case",
     caseH: "PROPESA tracks every lobster lot, from intake to shipment.",
     caseP: "A live red lobster exporter in Ensenada. Their team uses our app every day on tablets and computers.",
@@ -104,7 +102,7 @@ const C = {
     localEyebrow: "Team in Ensenada",
     localH: "We're here, in Ensenada.",
     localP: "We visit your plant, learn how you work and build on that. If something breaks, message us and we answer.",
-    localList: ["We come to your plant or office.", "We speak your language and know the region.", "What we agree goes in writing."],
+    localList: ["We come to your plant or office.", "We work in English and Spanish, on both sides of the border.", "What we agree goes in writing."],
     closeH: "Tell us how you work today.",
     closeP: "One WhatsApp conversation is enough to start.",
   },
@@ -121,8 +119,8 @@ const ringSvg = `<svg class="ring-fallback" viewBox="0 0 400 400" aria-hidden="t
 </svg>`;
 
 const SITES_T = {
-  es: { title: "Sitios que hemos construido.", hint: "Arrastra, usa las flechas o toca un sitio. El del centro se abre.", openLabel: "Abrir sitio", soon: "Próximamente", go: "Ir al sitio", prev: "Sitio anterior", next: "Sitio siguiente" },
-  en: { title: "Sites we have built.", hint: "Drag, use the arrows or tap a site. The one in the middle opens.", openLabel: "Open site", soon: "Coming soon", go: "Go to site", prev: "Previous site", next: "Next site" },
+  es: { title: "Sitios que hemos construido.", hint: "", openLabel: "Abrir sitio", soon: "Próximamente", go: "Ir al sitio", prev: "Sitio anterior", next: "Sitio siguiente", newTab: "(se abre en una pestaña nueva)" },
+  en: { title: "Sites we have built.", hint: "", openLabel: "Open site", soon: "Coming soon", go: "Go to site", prev: "Previous site", next: "Next site", newTab: "(opens in a new tab)" },
 };
 
 export function home(lang) {
@@ -133,9 +131,10 @@ export function home(lang) {
   <div class="wrap">
     <div class="hero-grid">
       <div class="reveal">
+        <p class="hero-eyebrow"><b>BSS</b> · ${c.eyebrow}</p>
         <h1>${c.h1}</h1>
         <p class="lead">${c.sub}</p>
-        <div class="hero-actions" data-hero-cta>${btn(wa(lang), c.cta)}</div>
+        <div class="hero-actions" data-hero-cta>${btn(wa(lang), c.cta)}<a class="link-arrow" href="${ROUTES.cases[lang]}">${c.second}</a></div>
       </div>
       <div class="hero-visual" data-ring3d>${engraving}${ringSvg}</div>
     </div>
@@ -166,7 +165,7 @@ export function home(lang) {
   <div class="wrap">
     <h2 id="offers-h" class="reveal" style="margin-bottom:clamp(2.5rem,6vw,4rem)">${c.offersH}</h2>
     <div class="offers">
-      ${c.offers.map((o, i) => `<article class="offer reveal"><span class="numeral">${["I", "II", "III"][i]}</span><h3>${o[1]}</h3><p>${o[2]}</p></article>`).join("")}
+      ${c.offers.map((o, i) => `<article class="offer reveal"><h3>${o[1]}</h3><p>${o[2]}</p></article>`).join("")}
     </div>
     <p class="reveal" style="margin-top:clamp(2.5rem,6vw,3.5rem)"><a class="link-arrow" href="${ROUTES.solutions[lang]}">${c.allSolutions}</a></p>
   </div>
@@ -179,7 +178,8 @@ ${siteCarousel(lang, SITES_T[lang])}
     <p class="label">${c.caseEyebrow}</p>
     <h2 id="case-h">${c.caseH}</h2>
     <p class="lead" style="margin-top:1.5rem">${c.caseP}</p>
-    <a class="link-arrow" href="${ROUTES.cases[lang]}#propesa">${c.caseLink}</a>
+    <ol class="case-flow" aria-label="${lang === "es" ? "Flujo del lote" : "Lot flow"}">${c.flow.map((f) => `<li>${f[0]}<span>${f[1]}</span></li>`).join("")}</ol>
+    <p style="margin-top:2rem"><a class="link-arrow" href="${ROUTES.cases[lang]}#propesa">${c.caseLink}</a></p>
   </div>
 </section>
 
@@ -207,7 +207,7 @@ ${logoWall(lang, lang === "es" ? "Empresas con las que hemos trabajado" : "Compa
       <h2 id="local-h">${c.localH}</h2>
       <p class="lead" style="margin-top:1.5rem">${c.localP}</p>
     </div>
-    <ul class="local-list reveal">${c.localList.map((x, i) => `<li><span class="numeral">${["I", "II", "III"][i]}</span>${x}</li>`).join("")}</ul>
+    <ul class="local-list reveal">${c.localList.map((x, i) => `<li>${x}</li>`).join("")}</ul>
   </div>
 </section>
 

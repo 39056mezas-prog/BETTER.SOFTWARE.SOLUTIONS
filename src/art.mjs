@@ -103,4 +103,4 @@ export const robotArt = (lang = "es") => `<figure class="art art-robot" role="im
 <svg viewBox="0 52 700 360" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   ${robotShapes[lang]}
 </svg>
-<figcaption>${lang === "es" ? "Boceto del mecanismo. En desarrollo." : "Mechanism sketch. In development."}</figcaption></figure>`;
+<figcaption>${lang === "es" ? "Detalle de la charola que pesa y voltea cada pieza hacia su grupo. Boceto, en desarrollo." : "Detail of the tray that weighs each piece and tips it toward its group. Sketch, in development."}</figcaption></figure>`;

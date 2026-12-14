@@ -29,6 +29,18 @@ for (const fn of pages) {
   }
 }
 
+// 404 page (Vercel serves public/404.html for unknown paths)
+{
+  const body = `
+<section class="page-hero"><div class="wrap">
+  <p class="label">404</p>
+  <h1>Esta página no existe.</h1>
+  <p class="lead">Puede que el enlace esté mal escrito o que la página se haya movido. <span lang="en">This page doesn't exist.</span></p>
+  <div class="hero-actions" data-hero-cta><a class="btn" href="/">Ir al inicio</a> <a class="link-arrow" href="/en/" lang="en">Go to the English site</a></div>
+</div></section>`;
+  writeFileSync(join(out, "404.html"), layout({ lang: "es", key: "home", title: "Página no encontrada | BSS", description: "Esta página no existe.", body, noindex: true }));
+}
+
 const today = new Date().toISOString().slice(0, 10);
 const keys = [...new Set(written.map((w) => w.key))];
 const urls = keys.flatMap((k) =>

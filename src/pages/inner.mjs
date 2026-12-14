@@ -33,14 +33,14 @@ export function solutions(lang) {
       : "Process apps, websites and 3D, CRM with an AI sales agent, online stores, export catalogs and brand design. Custom built in Ensenada.",
     body:
       pageHero({ label: es ? "Soluciones" : "Solutions", h1: es ? "Cinco cosas que hacemos bien." : "Five things we do well.", lead: es ? "Cada sistema se hace a la medida. Primero entendemos tu operación, después construimos." : "Every system is custom. First we learn how you operate, then we build." }) +
-      section({ body: ledger(withCta) }) +
+      section({ body: ledger(withCta, { h: "h2" }) }) +
       ctaBand({ lang, title: es ? "¿Cuál necesitas primero?" : "Which one do you need first?", text: es ? "Cuéntanos por WhatsApp y te decimos por dónde empezar." : "Tell us on WhatsApp and we'll tell you where to start.", button: CTA[lang] }),
   };
 }
 
 const SITES_TEXT = {
-  es: { title: "Sitios que hemos construido.", hint: "Arrastra, usa las flechas o toca un sitio. El del centro se abre.", openLabel: "Abrir sitio", soon: "Próximamente", go: "Ir al sitio", prev: "Sitio anterior", next: "Sitio siguiente" },
-  en: { title: "Sites we have built.", hint: "Drag, use the arrows or tap a site. The one in the middle opens.", openLabel: "Open site", soon: "Coming soon", go: "Go to site", prev: "Previous site", next: "Next site" },
+  es: { title: "Sitios que hemos construido.", hint: "", openLabel: "Abrir sitio", soon: "Próximamente", go: "Ir al sitio", prev: "Sitio anterior", next: "Sitio siguiente", newTab: "(se abre en una pestaña nueva)" },
+  en: { title: "Sites we have built.", hint: "", openLabel: "Open site", soon: "Coming soon", go: "Go to site", prev: "Previous site", next: "Next site", newTab: "(opens in a new tab)" },
 };
 
 /* ---------------- Casos ---------------- */
@@ -58,7 +58,7 @@ export function cases(lang) {
   <dl class="case-dl">
     <div><dt>${L.p}</dt><dd>${p}</dd></div>
     <div><dt>${L.b}</dt><dd>${b}</dd></div>
-    <div><dt>${L.c}</dt><dd>${c}</dd></div>
+    ${c ? `<div><dt>${L.c}</dt><dd>${c}</dd></div>` : ""}
   </dl>
   ${gallery(cl(slug), lang)}
   ${note ? `<p class="note">${note}</p>` : ""}
@@ -68,26 +68,27 @@ export function cases(lang) {
     key: "cases",
     title: es ? "Casos · PROPESA, Las Palmas y más | BSS" : "Cases · PROPESA, Las Palmas and more | BSS",
     description: es
-      ? "Trabajo real para empresas reales: app de lotes para PROPESA, sitio 3D para Club de Pádel Las Palmas, sistema automotriz y proyectos de diseño de marca y web."
-      : "Real work for real companies: a lot-tracking app for PROPESA, a 3D site for Las Palmas Padel Club, a vehicle system and brand and web design projects.",
+      ? "Trabajo real para empresas reales: app de lotes para PROPESA, sitio 3D para Club de Pádel Las Palmas y proyectos de diseño de marca y web."
+      : "Real work for real companies: a lot-tracking app for PROPESA, a 3D site for Las Palmas Padel Club and brand and web design projects.",
     body:
       pageHero({ label: es ? "Casos" : "Cases", h1: es ? "Trabajo real, para empresas reales." : "Real work, for real companies.", lead: es ? "Cada caso cuenta el problema, lo que construimos y lo que cambió." : "Each case covers the problem, what we built and what changed." }) +
       siteCarousel(lang, SITES_TEXT[lang]) +
       `<section class="section" style="padding-top:0"><div class="wrap cases-list">` +
       caseBlock("propesa", es ? "Exportadora de langosta roja viva · Ensenada" : "Live red lobster exporter · Ensenada", "PROPESA",
-        (es ? "Seguir cada lote a mano, entre hojas de cálculo y papel. " : "Tracking every lot by hand, across spreadsheets and paper. ") + confirm(),
+        (es ? "Seguir cada lote a mano, entre hojas de cálculo y papel." : "Tracking every lot by hand, across spreadsheets and paper.") + confirm(),
         es ? "Una app que sigue cada lote desde la recepción hasta el embarque. La usan en tablets en planta y en computadoras en oficina." : "An app that follows every lot from intake to shipment. Used on tablets on the plant floor and on office computers.",
-        (es ? "Todo el equipo ve el mismo lote, en el mismo momento. " : "The whole team sees the same lot at the same time. ") + confirm(es ? "CONFIRM: resultado aprobado por PROPESA" : "CONFIRM: result approved by PROPESA"),
-        es ? "Sin datos internos. Las imágenes usan datos de ejemplo." : "No internal data. Images use sample data.") +
+        (es ? "Todo el equipo ve el mismo lote, en el mismo momento." : "The whole team sees the same lot at the same time.") + confirm(es ? "CONFIRM: resultado aprobado por PROPESA" : "CONFIRM: result approved by PROPESA"),
+        es ? "Por confidencialidad, no mostramos datos internos de PROPESA." : "For confidentiality, we don't show PROPESA's internal data.") +
       caseBlock("las-palmas", "Ensenada", es ? "Club de Pádel Las Palmas" : "Las Palmas Padel Club",
-        (es ? "Un club con 9 canchas y restaurante-bar necesitaba mostrarse y recibir reservas en línea. " : "A club with 9 courts and a restaurant-bar needed to show itself and take bookings online. ") + confirm(),
+        (es ? "Un club con 9 canchas y restaurante-bar necesitaba mostrarse y recibir reservas en línea." : "A club with 9 courts and a restaurant-bar needed to show itself and take bookings online.") + confirm(),
         es ? "Un sitio web en 3D con el terreno real del club, tomado con dron, y reservas en línea." : "A 3D website of the club's real terrain, captured by drone, with online booking.",
         confirm()) +
+      (globalThis.process.env.SHOW_UNAPPROVED_CASES ? 
       caseBlock("autos-frontera", es ? "Importación de autos" : "Car imports", "Autos Frontera",
         (es ? "Un negocio de importación de autos llevaba su control en hojas sueltas. " : "A car import business ran its records on loose spreadsheets. ") + confirm(),
         es ? "Un sistema de control interno y un catálogo público de autos disponibles." : "An internal control system and a public catalog of available cars.",
         confirm(),
-        es ? "Todas las imágenes usan datos de ejemplo." : "All images use sample data.") +
+        es ? "Todas las imágenes usan datos de ejemplo." : "All images use sample data.") : "") +
       `<div id="diseno" class="design-block"><p class="label">${es ? "Diseño de marca y web" : "Brand and web design"}</p><h2>${es ? "Marcas que se ven como el trabajo que hacen." : "Brands that look like the work they do."}</h2>
         <div class="brand-grid">${clientsOf("brand").map((c) => brandCard(c, lang)).join("")}</div>
         <p style="margin-top:2.5rem"><a class="link-arrow" href="${wa(lang, "design")}" target="_blank" rel="noopener">${es ? "Cotiza diseño de marca" : "Get a brand design quote"}</a></p></div>` +
@@ -116,7 +117,7 @@ export function seafood(lang) {
       pageHero({ art: lobsterArt(), label: es ? "Para empresas pesqueras" : "For seafood companies", h1: es ? "Sistemas para empacadoras, exportadoras y cooperativas." : "Systems for packers, exporters and cooperatives.", lead: es ? "Empezamos en la industria pesquera de Baja California. Conocemos el ritmo de una planta: producto vivo, poco tiempo y mucho papel." : "We started in the Baja California seafood industry. We know how a plant runs: live product, little time and lots of paper.", ctaLang: lang, ctaKey: "seafood", ctaText: CTA[lang] }) +
       section({ title: es ? "Lo que resolvemos" : "What we solve", body: ledger(es
         ? [["Saber dónde está cada lote, en todo momento."], ["Capturar en planta desde una tablet, sin volver a escribir en Excel."], ["Preparar embarques con la información lista."], ["Dar a socios e inversionistas una vista clara, sin mandar archivos."], ["Responder a compradores con un catálogo de exportación."]]
-        : [["Know where every lot is, at all times."], ["Enter data on the plant floor from a tablet, with no retyping into Excel."], ["Prepare shipments with the information ready."], ["Give partners and investors a clear view, without emailing files."], ["Answer buyers with an export catalog."]]) }) +
+        : [["Know where every lot is, at all times."], ["Enter data on the plant floor from a tablet, with no retyping into Excel."], ["Prepare shipments with the information ready."], ["Give partners and investors a clear view, without emailing files."], ["Answer buyers with an export catalog."]], { numerals: false }) }) +
       section({ soft: true, title: es ? "Cómo empezamos contigo" : "How we start with you", body: ledger(es
         ? [["Vamos a tu planta.", "Vemos cómo trabajan hoy."], ["Te proponemos por escrito.", "Qué construir primero y en qué orden."], ["Capacitamos en el piso.", "No solo en la oficina."]]
         : [["We visit your plant.", "We see how you work today."], ["We propose in writing.", "What to build first and in what order."], ["We train on the floor.", "Not just in the office."]]) }) +
@@ -138,7 +139,7 @@ export function process(lang) {
       pageHero({ label: es ? "Cómo trabajamos" : "How we work", h1: es ? "Cuatro pasos. Sin sorpresas." : "Four steps. No surprises." }) +
       section({ body: ledger(es
         ? [["Conversación", "Nos escribes por WhatsApp. Platicamos de tu operación y, si hace falta, vamos a verla."], ["Propuesta", "Te mandamos por escrito qué vamos a construir, en qué orden y cuánto cuesta."], ["Construcción", "Te enseñamos avances seguido. Tú decides antes de seguir."], ["Capacitación y soporte", "Entrenamos a tu equipo y nos quedamos contigo después de entregar."]]
-        : [["Conversation", "You message us on WhatsApp. We talk about your operation and, if needed, come see it."], ["Proposal", "We send in writing what we'll build, in what order and what it costs."], ["Build", "We show you progress often. You decide before we move on."], ["Training and support", "We train your team and stay with you after delivery."]]) }) +
+        : [["Conversation", "You message us on WhatsApp. We talk about your operation and, if needed, come see it."], ["Proposal", "We send in writing what we'll build, in what order and what it costs."], ["Build", "We show you progress often. You decide before we move on."], ["Training and support", "We train your team and stay with you after delivery."]], { h: "h2" }) }) +
       section({ soft: true, title: es ? "Plan mensual" : "Monthly plan", intro: es ? "Después de entregar, tu sistema sigue con nosotros. El plan mensual incluye:" : "After delivery, your system stays with us. The monthly plan includes:", body: bullets(es
         ? ["Hosting y dominio funcionando.", "Actualizaciones de seguridad y respaldos.", "Cambios pequeños cada mes.", "Soporte por WhatsApp.", "Capacitación para personal nuevo."]
         : ["Hosting and domain kept running.", "Security updates and backups.", "Small changes every month.", "WhatsApp support.", "Training for new staff."]) }) +
@@ -197,8 +198,7 @@ export function robot(lang) {
       section({ title: es ? "Cómo funcionan los rangos" : "How the ranges work", body: ledger(es
         ? [["Defines tus grupos.", "Por ejemplo: chica, mediana, grande."], ["Pones un rango a cada grupo.", "De tamaño y de peso."], ["El robot mide cada pieza.", "Y la manda al grupo que le toca."], ["¿Cambia el producto o el cliente?", "Cambias los rangos, no la máquina."]]
         : [["Define your groups.", "For example: small, medium, large."], ["Give each group a range.", "Size and weight."], ["The robot measures each piece.", "And sends it to the right group."], ["New product or new buyer?", "Change the ranges, not the machine."]]) }) +
-      section({ soft: true, title: es ? "Detalles técnicos" : "Technical details", body: `<p class="reveal">${es ? "Velocidad, precisión, precio y disponibilidad se publican solo con datos confirmados." : "Speed, accuracy, price and availability are published only with confirmed data."} ${confirm()}</p>` }) +
-      ctaBand({ lang, key: "robot", title: es ? "¿Te interesa para tu planta?" : "Interested for your plant?", button: es ? "Pregunta por el robot" : "Ask about the robot" }),
+      ctaBand({ lang, key: "robot", title: es ? "¿Te interesa para tu planta?" : "Interested for your plant?", text: es ? "Especificaciones, precio y disponibilidad: pregúntanos por WhatsApp." : "Specs, price and availability: ask us on WhatsApp.", button: es ? "Pregunta por el robot" : "Ask about the robot" }),
   };
 }
 
@@ -210,15 +210,15 @@ export function about(lang) {
     title: es ? "Nosotros · Better Software Solutions, Ensenada | BSS" : "About · Better Software Solutions, Ensenada | BSS",
     description: es
       ? "Empresa de software y diseño en Ensenada, Baja California. Hacemos sistemas para empresas mexicanas que hoy trabajan en Excel y WhatsApp."
-      : "A software and design company in Ensenada, Baja California. We build systems for Mexican companies that run on Excel and WhatsApp today.",
+      : "A software and design company in Ensenada, Baja California. We build systems for businesses in Mexico and the US that run on spreadsheets and WhatsApp today.",
     body:
-      pageHero({ label: es ? "Nosotros" : "About", h1: es ? "Better Software Solutions. Ensenada, Baja California." : "Better Software Solutions. Ensenada, Baja California.", lead: es ? "Somos una empresa de software y diseño. Hacemos sistemas para empresas mexicanas que hoy trabajan en Excel y WhatsApp." : "We are a software and design company. We build systems for Mexican companies that run on Excel and WhatsApp today." }) +
+      pageHero({ label: es ? "Nosotros" : "About", h1: es ? "Better Software Solutions. Ensenada, Baja California." : "Better Software Solutions. Ensenada, Baja California.", lead: es ? "Somos una empresa de software y diseño. Hacemos sistemas para empresas mexicanas que hoy trabajan en Excel y WhatsApp." : "We are a software and design company. We build systems for businesses in Mexico and the US that run on spreadsheets and WhatsApp today." }) +
       section({ title: es ? "Por qué un equipo local" : "Why a local team", body: ledger(es
         ? [["Podemos ir a tu planta o a tu oficina."], ["Hablamos tu idioma y conocemos la región."], ["Si algo falla, nos escribes y te contestamos."]]
-        : [["We can come to your plant or office."], ["We speak your language and know the region."], ["If something breaks, you message us and we answer."]]) }) +
+        : [["We can come to your plant or office."], ["We work in English and Spanish, on both sides of the border."], ["If something breaks, you message us and we answer."]], { numerals: false }) }) +
       section({ soft: true, title: es ? "Cómo somos" : "How we work with people", body: ledger(es
         ? [["Primero escuchamos. Después construimos."], ["Te decimos qué sí y qué no conviene hacer."], ["Lo que acordamos, va por escrito."]]
-        : [["We listen first, then build."], ["We tell you what is and isn't worth doing."], ["What we agree goes in writing."]]) }) +
+        : [["We listen first, then build."], ["We tell you what is and isn't worth doing."], ["What we agree goes in writing."]], { numerals: false }) }) +
       section({ title: es ? "Un solo equipo" : "One team", body: ledger(es
         ? [["Software y robótica.", "Apps de procesos, CRM con IA, tiendas y el robot clasificador."], ["Diseño y marca.", "Logotipos, impresos, rotulación, anuncios y sitios web."]]
         : [["Software and robotics.", "Process apps, AI CRM, stores and the sorting robot."], ["Design and brand.", "Logos, print, vehicle graphics, ads and websites."]], { numerals: false }) }) +
@@ -234,7 +234,7 @@ export function contact(lang) {
     title: es ? "Contacto · WhatsApp +52 646 344 3435 | BSS" : "Contact · WhatsApp +52 646 344 3435 | BSS",
     description: es ? "Escríbenos por WhatsApp, las 24 horas. Ensenada, Baja California, México." : "Message us on WhatsApp, 24 hours a day. Ensenada, Baja California, Mexico.",
     body:
-      pageHero({ label: es ? "Contacto" : "Contact", h1: es ? "Escríbenos. Te contestamos." : "Message us. We answer.", lead: es ? "Por ahora atendemos solo por WhatsApp, las 24 horas." : "For now we only take messages on WhatsApp, 24 hours a day.", ctaLang: lang, ctaText: `${CTA[lang]}` }) +
+      pageHero({ label: es ? "Contacto" : "Contact", h1: es ? "Escríbenos. Te contestamos." : "Send us a message. We'll write back.", lead: es ? "Por ahora atendemos solo por WhatsApp, las 24 horas." : "We take messages on WhatsApp, 24 hours a day. It works from any US phone: tap the button and the chat opens with our number already filled in.", ctaLang: lang, ctaText: `${CTA[lang]}` }) +
       section({ body: `<dl class="contact-dl reveal">
         <div><dt>WhatsApp</dt><dd><a href="${wa(lang)}" target="_blank" rel="noopener">${PHONE_DISPLAY}</a></dd></div>
         <div><dt>${es ? "Ubicación" : "Location"}</dt><dd>Ensenada, Baja California, ${es ? "México" : "Mexico"}</dd></div>
@@ -249,9 +249,9 @@ export function privacy(lang) {
   const es = lang === "es";
   const bodyEs = `
 <div class="legal reveal">
-  <p>Última actualización: ${confirm("CONFIRM: fecha de lanzamiento")}</p>
+  <p>Última actualización: 14 de diciembre de 2026.${confirm("CONFIRM: fecha de lanzamiento")}</p>
   <h2>1. Responsable</h2>
-  <p>Better Software Solutions S.A. de C.V. ("BSS"), con domicilio en Ensenada, Baja California, México ${confirm("CONFIRM: domicilio completo")}, es responsable del tratamiento de tus datos personales.</p>
+  <p>Better Software Solutions S.A. de C.V. ("BSS"), con domicilio en Ensenada, Baja California, México${confirm("CONFIRM: domicilio completo")}, es responsable del tratamiento de tus datos personales.</p>
   <h2>2. Datos que tratamos</h2>
   <p>Nombre, número de teléfono, empresa y el contenido de los mensajes que nos envías por WhatsApp. No solicitamos datos personales sensibles.</p>
   <h2>3. Finalidades</h2>
@@ -259,7 +259,7 @@ export function privacy(lang) {
   <h2>4. Transferencias</h2>
   <p>No compartimos tus datos personales con terceros, salvo en los casos que exija la ley.</p>
   <h2>5. Sitio web</h2>
-  <p>Este sitio no tiene formularios. Podemos usar analítica básica que no te identifica. ${confirm("CONFIRM: si se usa analítica")}</p>
+  <p>Este sitio no tiene formularios. Podemos usar analítica básica que no te identifica.${confirm("CONFIRM: si se usa analítica")}</p>
   <h2>6. Derechos ARCO y revocación</h2>
   <p>Puedes pedir acceso, rectificación, cancelación u oposición al uso de tus datos, o revocar tu consentimiento, escribiendo a <a href="mailto:${PRIVACY_EMAIL}">${PRIVACY_EMAIL}</a>. Te responderemos en los plazos que marca la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.</p>
   <h2>7. Cambios a este aviso</h2>

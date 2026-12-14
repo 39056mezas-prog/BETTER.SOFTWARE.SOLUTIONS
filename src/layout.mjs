@@ -46,22 +46,24 @@ const T = {
   es: {
     cta: "Escríbenos por WhatsApp", skip: "Saltar al contenido", menu: "Menú", home: "Inicio",
     langLabel: "Read in English", langShort: "EN",
-    footTag: "Software y diseño para empresas mexicanas. Ensenada, Baja California.",
+    footTag: "Software y diseño para empresas en México y Estados Unidos. Ensenada, Baja California.",
     hours: "Atención 24 horas por WhatsApp",
     pages: "Páginas", contact: "Contacto", social: "Redes",
     privacy: "Aviso de privacidad",
     terms: "La información de este sitio es general. Cada proyecto se define por escrito en su propuesta.",
     sticky: "WhatsApp",
+    newTab: "(abre WhatsApp en una pestaña nueva)",
   },
   en: {
     cta: "Message us on WhatsApp", skip: "Skip to content", menu: "Menu", home: "Home",
     langLabel: "Leer en español", langShort: "ES",
-    footTag: "Software and design for Mexican companies. Ensenada, Baja California.",
+    footTag: "Software and design for businesses in Mexico and the US. Based in Ensenada, Baja California.",
     hours: "Available 24 hours on WhatsApp",
     pages: "Pages", contact: "Contact", social: "Social",
     privacy: "Privacy notice",
     terms: "The information on this site is general. Every project is defined in writing in its proposal.",
     sticky: "WhatsApp",
+    newTab: "(opens WhatsApp in a new tab)",
   },
 };
 
@@ -83,10 +85,13 @@ export const logo = (title = "BSS, Better Software Solutions") => `
   </g>
 </svg>`;
 
-export const btn = (href, label, cls = "") =>
-  `<a class="btn ${cls}" href="${href}" target="_blank" rel="noopener">${label}<span class="ic">${ICON.arrow}</span></a>`;
+export const btn = (href, label, cls = "") => {
+  const lang = /[?&]text=Hi/.test(href) ? "en" : "es";
+  const sr = href.startsWith("https://wa.me/") ? `<span class="sr-only"> ${T[lang].newTab}</span>` : "";
+  return `<a class="btn ${cls}" href="${href}" target="_blank" rel="noopener">${label}${sr}<span class="ic">${ICON.arrow}</span></a>`;
+};
 
-export function layout({ lang, key, title, description, body, schema = [] }) {
+export function layout({ lang, key, title, description, body, schema = [], noindex = false }) {
   const t = T[lang];
   const other = lang === "es" ? "en" : "es";
   const path = ROUTES[key][lang];
@@ -95,7 +100,7 @@ export function layout({ lang, key, title, description, body, schema = [] }) {
     .map(([k, label]) => `<li><a href="${ROUTES[k][lang]}"${k === key ? ' aria-current="page"' : ""}>${label}</a></li>`)
     .join("");
   const mobileItems = [["home", t.home], ...NAV[lang]]
-    .map(([k, label]) => `<a href="${ROUTES[k][lang]}">${label}</a>`)
+    .map(([k, label]) => `<a href="${ROUTES[k][lang]}"${k === key ? ' aria-current="page"' : ""}>${label}</a>`)
     .join("");
 
   const org = {
@@ -110,7 +115,7 @@ export function layout({ lang, key, title, description, body, schema = [] }) {
     telephone: "+" + PHONE,
     address: { "@type": "PostalAddress", addressLocality: "Ensenada", addressRegion: "Baja California", addressCountry: "MX" },
     geo: { "@type": "GeoCoordinates", latitude: 31.8667, longitude: -116.5964 },
-    areaServed: { "@type": "Country", name: "México" },
+    areaServed: [{ "@type": "Country", name: "México" }, { "@type": "Country", name: "United States" }],
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -127,7 +132,7 @@ export function layout({ lang, key, title, description, body, schema = [] }) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title}</title>
 <meta name="description" content="${description}">
-<link rel="canonical" href="${canonical}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
 <link rel="alternate" hreflang="es-MX" href="${SITE + ROUTES[key].es}">
 <link rel="alternate" hreflang="en" href="${SITE + ROUTES[key].en}">
 <link rel="alternate" hreflang="x-default" href="${SITE + ROUTES[key].es}">
@@ -164,7 +169,7 @@ ${ld}
     </div>
   </nav>
 </header>
-<div class="mobile-menu" id="mobile-menu" aria-hidden="true">${mobileItems}<a href="${ROUTES[key][other]}" lang="${other}">${lang === "es" ? "English" : "Español"}</a></div>
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">${mobileItems}<a href="${ROUTES[key][other]}" lang="${other}">${lang === "es" ? "English" : "Español"}</a><a class="menu-cta" href="${wa(lang)}" target="_blank" rel="noopener">${t.cta}</a></div>
 <main id="main">
 ${body}
 </main>

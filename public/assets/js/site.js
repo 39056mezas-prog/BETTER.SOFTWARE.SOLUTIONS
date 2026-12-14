@@ -92,7 +92,7 @@
 
   // 3D ring: only on capable devices, never with reduced motion or data saver.
   var host = document.querySelector("[data-ring3d]");
-  if (host && !reduce) {
+  if (host && !reduce && window.matchMedia("(min-width: 768px)").matches) {
     var conn = navigator.connection || {};
     var weak = conn.saveData || /2g/.test(conn.effectiveType || "") ||
       (navigator.deviceMemory && navigator.deviceMemory < 4) ||
@@ -172,7 +172,7 @@
     // Drag / swipe. Click selects a side panel; click on the centre panel follows its link.
     var sx = 0, st = 0, drag = false, moved = 0, startedOn = null;
     stage.addEventListener("pointerdown", function (e) {
-      if (e.target.closest(".nav")) return;
+      if (e.target.closest(".sites-arrow")) return;
       drag = true; moved = 0; sx = e.clientX; st = target; startedOn = e.target.closest("li");
       stage.setPointerCapture(e.pointerId);
     });
