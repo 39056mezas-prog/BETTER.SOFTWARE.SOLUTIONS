@@ -167,3 +167,11 @@
   .pc-typing span { animation: none; opacity: 0.6; }
 }
 @media print { .pc-launch, .pc-panel { display: none !important; } }
+
+/* The greeting bubble says hello once, then gets out of the way of the content */
+.pc-bubble { transition: opacity 0.4s ease, transform 0.4s ease; }
+.pc-launch.quiet .pc-bubble { opacity: 0; transform: translateY(4px); pointer-events: none; }
+@media (max-width: 767px) {
+  .pc-launch.quiet .pc-bubble { display: none; }
+  .pc-mascot .pc-svg { width: 60px; }
+}

@@ -396,6 +396,7 @@
     document.body.appendChild(panel);
     if (dismissed) { launch.hidden = true; return; }
     setTimeout(function () { launch.classList.add("in"); }, reduce ? 0 : 1000);
+    setTimeout(function () { launch.classList.add("quiet"); }, 7000);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
 })();
