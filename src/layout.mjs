@@ -144,6 +144,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/chat.css">
 ${css.map((h) => `<link rel="stylesheet" href="${h}">`).join("\n")}
 ${ld}
 </head>
@@ -194,6 +195,7 @@ ${body}
 </footer>
 <a class="wa-sticky" href="${wa(lang)}" target="_blank" rel="noopener">${ICON.chat}${t.cta}</a>
 <script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/chat.js" defer></script>
 ${js.map((h) => `<script src="${h}" defer></script>`).join("\n")}
 </body>
 </html>`;
