@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bettersoftwaresolutions.org/sitemap.xml
+Sitemap: https://bssens.vercel.app/sitemap.xml

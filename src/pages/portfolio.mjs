@@ -12,8 +12,8 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 /* ---------- Copy ---------- */
 const C = {
   es: {
-    title: "Portafolio · Negocios que dejaron el papel | BSS",
-    description: "Cómo trabajaban antes y cómo trabajan ahora: una exportadora de langosta, una yarda de autos, un club de pádel, un robot clasificador y marcas para negocios de servicio.",
+    title: "Portafolio | BSS",
+    description: "Negocios que dejaron el papel: cómo trabajaban antes y cómo trabajan hoy.",
     h1: "Negocios de siempre, trabajando sin papel.",
     lead: "Lo que hacían a mano, lo que construimos y cómo trabajan hoy. No mostramos nombres ni logos: el negocio es de ellos. Aquí te enseñamos el cambio.",
     indexLabel: "Proyectos en esta página",
@@ -84,8 +84,8 @@ const C = {
     closing: { title: "¿Qué sigue haciéndose en papel en tu negocio?", text: "Cuéntanos por WhatsApp. Te decimos qué podemos digitalizar y por dónde empezar.", button: "Escríbenos por WhatsApp" },
   },
   en: {
-    title: "Portfolio · Businesses that left paper behind | BSS",
-    description: "How they worked before and how they work now: a live lobster exporter, a car lot, a padel club, a sorting robot and brands for service businesses.",
+    title: "Portfolio | BSS",
+    description: "Businesses that left paper behind: how they worked before and how they work now.",
     h1: "Traditional businesses, working without paper.",
     lead: "What they did by hand, what we built and how they work today. We don't show names or logos: the business is theirs. What we show you is the change.",
     indexLabel: "Projects on this page",

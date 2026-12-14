@@ -25,10 +25,10 @@ export function solutions(lang) {
   const withCta = items.map((it, i) => [it[0], it[1], `<p class="item-cta"><a class="link-arrow" href="${wa(lang, i === 4 ? "design" : "default")}" target="_blank" rel="noopener">${QUOTE[lang]}</a></p>`]);
   return {
     key: "solutions",
-    title: es ? "Soluciones · Apps, sitios web, CRM con IA y catálogos | BSS" : "Solutions · Apps, websites, AI CRM and catalogs | BSS",
+    title: es ? "Soluciones | BSS" : "Solutions | BSS",
     description: es
-      ? "Apps de procesos, sitios web y 3D, CRM con agente de ventas con IA, tienda en línea, catálogo de exportación y diseño de marca. Hechos a la medida en Ensenada."
-      : "Process apps, websites and 3D, CRM with an AI sales agent, online stores, export catalogs and brand design. Custom built in Ensenada.",
+      ? "Apps, sitios web, CRM con IA y marca, hechos a la medida."
+      : "Apps, websites, AI CRM and branding, custom built.",
     body:
       pageHero({ label: es ? "Soluciones" : "Solutions", h1: es ? "Lo que construimos para tu negocio." : "What we build for your business.", lead: es ? "Cada sistema se hace a la medida. Primero entendemos tu operación, después construimos." : "Every system is custom. First we learn how you operate, then we build." }) +
       section({ body: ledger(withCta, { h: "h2" }) }) +
@@ -41,10 +41,10 @@ export function process(lang) {
   const es = lang === "es";
   return {
     key: "process",
-    title: es ? "Cómo trabajamos · Cuatro pasos y plan mensual | BSS" : "How we work · Four steps and a monthly plan | BSS",
+    title: es ? "Cómo trabajamos | BSS" : "How we work | BSS",
     description: es
-      ? "Conversación, propuesta, construcción, capacitación y soporte. Después de entregar, un plan mensual con hosting, respaldos, cambios y soporte."
-      : "Conversation, proposal, build, training and support. After delivery, a monthly plan with hosting, backups, changes and support.",
+      ? "Cuatro pasos, de la primera plática a la capacitación."
+      : "Four steps, from the first conversation to training.",
     body:
       pageHero({ label: es ? "Cómo trabajamos" : "How we work", h1: es ? "Cuatro pasos, de la primera plática a la capacitación." : "Four steps, from the first conversation to training." }) +
       section({ body: ledger(es
@@ -62,8 +62,8 @@ export function contact(lang) {
   const es = lang === "es";
   return {
     key: "contact",
-    title: es ? "Contacto · WhatsApp +52 646 344 3435 | BSS" : "Contact · WhatsApp +52 646 344 3435 | BSS",
-    description: es ? "Escríbenos por WhatsApp, las 24 horas. Ensenada, Baja California, México." : "Message us on WhatsApp, 24 hours a day. Ensenada, Baja California, Mexico.",
+    title: es ? "Contacto | BSS" : "Contact | BSS",
+    description: es ? "Escríbenos por WhatsApp, a cualquier hora." : "Message us on WhatsApp, any time.",
     body:
       pageHero({ label: es ? "Contacto" : "Contact", h1: es ? "Escríbenos. Te contestamos." : "Send us a message. We'll write back.", lead: es ? "Por ahora atendemos solo por WhatsApp, las 24 horas." : "We take messages on WhatsApp, 24 hours a day. It works from any US phone: tap the button and the chat opens with our number already filled in.", ctaLang: lang, ctaText: `${CTA[lang]}` }) +
       section({ body: `<dl class="contact-dl reveal">

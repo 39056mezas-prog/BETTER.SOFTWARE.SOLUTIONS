@@ -5,8 +5,8 @@ import { crmDemo } from "../sections/crm.mjs";
 
 const C = {
   es: {
-    title: "BSS · Saca el papel de tu negocio: sistemas, apps y sitios web",
-    description: "Llevamos procesos modernos a negocios tradicionales. Lo que hoy haces en papel, libretas o Excel, lo convertimos en sistemas digitales. Cuéntanos de tu negocio y te proponemos ideas.",
+    title: "Saca el papel de tu negocio | BSS",
+    description: "Convertimos tus libretas, papeles y Excel en sistemas digitales.",
     eyebrow: "Procesos modernos para negocios tradicionales",
     h1: "Saca el papel de tu negocio.",
     sub: "Lo que hoy haces en libretas, papeles o Excel, lo convertimos en sistemas digitales que todo tu equipo usa. ¿No sabes qué se puede hacer? Cuéntanos de tu negocio y te mostramos cómo.",
@@ -58,8 +58,8 @@ const C = {
     closeP: "Cuéntanos cómo trabajas hoy. Una conversación por WhatsApp basta para empezar.",
   },
   en: {
-    title: "BSS · Take the paper out of your business: systems, apps and websites",
-    description: "We bring modern processes to traditional businesses in Mexico and the US. What you do today on paper, in notebooks or spreadsheets, we turn into digital systems. Tell us about your business and we'll suggest ideas.",
+    title: "Take the paper out of your business | BSS",
+    description: "We turn your notebooks, paper and spreadsheets into digital systems.",
     eyebrow: "Modern processes for traditional businesses",
     h1: "Take the paper out of your business.",
     sub: "What you track today in notebooks, paperwork or spreadsheets, we turn into digital systems your whole team uses. Not sure what's possible? Tell us about your business and we'll show you how.",

@@ -1,5 +1,6 @@
 // Shared layout: head, nav, footer, sticky WhatsApp. No dependencies.
-export const SITE = "https://bettersoftwaresolutions.org";
+// Public address of the site. Set SITE_URL once the custom domain is connected in Vercel.
+export const SITE = (globalThis.process?.env?.SITE_URL || "https://bssens.vercel.app").replace(/\/$/, "");
 export const PHONE = "526463443435";
 export const PHONE_DISPLAY = "+52 646 344 3435";
 // Social links: add [name, url] pairs when Sam sends them. Hidden while empty.
@@ -130,12 +131,18 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${SITE}/assets/img/og.png">
+<meta property="og:image" content="${SITE}/assets/img/og.png?v=2">
+<meta property="og:image:secure_url" content="${SITE}/assets/img/og.png?v=2">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Better Software Solutions">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="${lang === "es" ? "es_MX" : "en_US"}">
 <meta property="og:locale:alternate" content="${lang === "es" ? "en_US" : "es_MX"}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${title}">
+<meta name="twitter:description" content="${description}">
+<meta name="twitter:image" content="${SITE}/assets/img/og.png?v=2">
 <meta name="theme-color" content="#f6f3ec">
 <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/img/icon-512.png" type="image/png" sizes="512x512">
