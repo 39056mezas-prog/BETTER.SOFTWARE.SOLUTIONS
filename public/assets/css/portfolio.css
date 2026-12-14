@@ -416,3 +416,15 @@
   .pf-after li::before { border-color: CanvasText; }
   .la-lot[aria-selected="true"], .slot[aria-pressed="true"] { outline: 2px solid Highlight; }
 }
+
+/* Why we built it this way: decision + benefit */
+.pf-why { margin-top: clamp(2rem, 4vw, 3rem); }
+.pf-why-h { font-family: var(--font); font-size: 0.95rem; font-weight: 600; letter-spacing: 0; margin: 0 0 0.75rem; }
+.pf-why dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 0 clamp(1.5rem, 3vw, 2.5rem); border-top: 1px solid var(--line); }
+.pf-why dl > div { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.pf-why dt { font-weight: 600; margin-bottom: 0.35rem; }
+.pf-why dd { margin: 0; color: var(--text-gray); }
+.dark .pf-why dl, .dark .pf-why dl > div, .on-dark .pf-why dl > div { border-color: var(--line-dark); }
+.dark .pf-why dd { color: var(--muted-on-dark); }
+.pf-ex-why { margin: 0.9rem 0 0; color: var(--text-gray); font-size: 0.95rem; }
+.dark .pf-ex-why { color: var(--muted-on-dark); }

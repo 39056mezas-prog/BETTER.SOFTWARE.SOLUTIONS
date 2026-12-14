@@ -159,6 +159,11 @@ const C = {
 
 /* ---------- Shared pieces ---------- */
 // Before / Now: the paper note on the left, the clean result on the right.
+const WHY = {"es": {"fish": [["Una sola app en lugar de varias hojas de Excel", "Se captura una vez y nadie vuelve a pasar datos; se acaban los errores de copiar y pegar."], ["Tablets en el piso de la planta", "El dato se registra donde pasa, en el momento, no al final del turno de memoria."], ["El mismo lote en la tablet y en la oficina", "Planta y oficina dejan de llamarse para preguntar; todos ven el mismo estado."], ["Papeles de embarque armados desde el sistema", "La información ya está lista; preparar un embarque toma menos tiempo y sale sin huecos."]], "cars": [["Un sistema para inventario, prospectos y ventas", "Se sabe qué auto hay, quién preguntó por él y en qué va cada venta, sin buscar en libretas."], ["Catálogo público de autos disponibles", "El cliente ve el inventario antes de llamar y llega con un auto en mente."], ["Recepcionista virtual en WhatsApp", "Contesta de noche y en fin de semana, cuando más se perdían clientes, y agenda la visita sola."], ["Cada mensaje entra al sistema como prospecto", "Nadie se queda sin seguimiento, y eso se nota en las ventas."]], "club": [["Reservas en línea por cancha y horario", "El jugador reserva a cualquier hora sin esperar respuesta, y el personal deja de contestar el teléfono para eso."], ["El sitio en 3D con el terreno real, tomado con dron", "Quien no conoce el club lo recorre antes de ir; da confianza y antojo de visitarlo."], ["El restaurante-bar en el mismo sitio", "Una visita al sitio vende la cancha y también la comida."]], "robot": [["Rangos que define el usuario", "La misma máquina sirve para otra especie, otra talla u otro comprador sin reprogramarla."], ["Medir cada pieza en lugar de clasificar a ojo", "Todas las piezas se clasifican con el mismo criterio, sin depender de quién esté en la línea."], ["Grupos visibles y ajustables", "El encargado cambia los grupos en minutos cuando cambia el pedido."]], "brands": [["Un logo diseñado para usarse en todo", "Se ve bien en una tarjeta, en una camioneta y en el celular, sin deformarse."], ["La misma imagen en tarjetas, vehículos, redes y sitio web", "El cliente reconoce el negocio en la calle y en internet; se ve serio y confiable."], ["Camionetas rotuladas", "Cada vuelta por la ciudad funciona como anuncio sin pagar más."]], "rest": "Por qué: la cocina recibe pedidos claros y en orden, hay menos platos equivocados y la cuenta no se calcula a mano.", "clinic": "Por qué: el paciente agenda cuando le conviene, la recepción deja de vivir en el teléfono y el recordatorio reduce las citas olvidadas.", "h": "Por qué lo hicimos así"}, "en": {"fish": [["One app instead of several spreadsheets", "Data is entered once and nobody retypes it, so copy-and-paste errors go away."], ["Tablets on the plant floor", "Data is recorded where and when it happens, not from memory at the end of the shift."], ["The same lot on the tablet and in the office", "The floor and the office stop calling each other to ask; everyone sees the same status."], ["Shipping paperwork built from the system", "The information is already there, so preparing a shipment is faster and nothing is missing."]], "cars": [["One system for inventory, leads and sales", "You know which cars you have, who asked about each one and where every sale stands, without digging through notebooks."], ["Public catalog of available cars", "Customers see the inventory before calling and show up with a car in mind."], ["Virtual receptionist on WhatsApp", "It answers at night and on weekends, when most customers used to slip away, and books the visit itself."], ["Every message becomes a lead in the system", "Nobody goes without a follow-up, and it shows in sales."]], "club": [["Online booking by court and time", "Players book at any hour without waiting for a reply, and staff stop answering the phone for it."], ["A 3D site of the real grounds, captured by drone", "People who don't know the club can walk through it before they come; it builds trust and makes them want to visit."], ["The restaurant-bar on the same site", "One visit to the site sells the court and the food."]], "robot": [["Ranges set by the user", "The same machine works for another species, size or buyer without reprogramming."], ["Measuring every piece instead of grading by eye", "Every piece is sorted by the same rule, no matter who is on the line."], ["Visible, adjustable groups", "The supervisor changes the groups in minutes when the order changes."]], "brands": [["A logo designed to be used everywhere", "It looks right on a card, a truck and a phone screen, without getting distorted."], ["The same look on cards, vehicles, social media and the website", "Customers recognize the business on the street and online; it looks serious and trustworthy."], ["Wrapped work vehicles", "Every drive around town works as an ad at no extra cost."]], "rest": "Why: the kitchen gets clear orders in sequence, fewer dishes come out wrong and nobody adds up the bill by hand.", "clinic": "Why: patients book when it suits them, reception stops living on the phone and the reminder cuts forgotten appointments.", "h": "Why we built it this way"}};
+const whyBlock = (lang, key) => {
+  const w = WHY[lang];
+  return `<div class="pf-why reveal"><h3 class="pf-why-h">${w.h}</h3><dl>${w[key].map((x) => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("")}</dl></div>`;
+};
 const beforeAfter = (t, before, after, { dark = false } = {}) => `
 <div class="pf-ba${dark ? " on-dark" : ""} reveal">
   <div class="pf-before">
@@ -425,7 +430,7 @@ export function portfolio(lang) {
       <h2 id="pesquera-h">${t.fish.h}</h2>
       <p class="lead">${t.fish.lead}</p>
     </div>
-    ${beforeAfter(t, t.fish.before, t.fish.after)}
+    ${beforeAfter(t, t.fish.before, t.fish.after)}${whyBlock(lang, "fish")}
   </div>
   <div class="pf-stage pf-fish-stage">
     <div class="wrap">
@@ -459,7 +464,7 @@ export function portfolio(lang) {
       ${builtList(t, t.cars.built)}
     </div>
   </div>
-  <div class="wrap">${beforeAfter(t, t.cars.before, t.cars.after, { dark: true })}</div>
+  <div class="wrap">${beforeAfter(t, t.cars.before, t.cars.after, { dark: true })}${whyBlock(lang, "cars")}</div>
 </section>`;
 
   const club = `
@@ -475,7 +480,7 @@ export function portfolio(lang) {
       <figcaption>${es ? "Vista del sitio: el terreno en 3D y la reserva al lado. Toca un horario." : "The site: the grounds in 3D with booking alongside. Tap a time."} ${t.sample}</figcaption>
     </figure>
   </div>
-  <div class="wrap">${beforeAfter(t, t.club.before, t.club.after)}</div>
+  <div class="wrap">${beforeAfter(t, t.club.before, t.club.after)}${whyBlock(lang, "club")}</div>
 </section>`;
 
   const robot = `
@@ -489,7 +494,7 @@ export function portfolio(lang) {
     <div class="pf-robot-grid">
       <figure class="pf-robot-panel reveal">${robotPanel(lang)}<figcaption>${es ? "Panel de rangos, recreado con valores de ejemplo." : "Range panel, recreated with sample values."}</figcaption></figure>
       <div class="reveal">
-        ${beforeAfter(t, t.robot.before, t.robot.after, { dark: true }).replace(" reveal", "")}
+        ${beforeAfter(t, t.robot.before, t.robot.after, { dark: true }).replace(" reveal", "")}${whyBlock(lang, "robot").replace(" reveal", "")}
         <p class="pf-cta-line">${btn(wa(lang, "robot"), t.robot.cta)}</p>
       </div>
     </div>
@@ -512,7 +517,7 @@ export function portfolio(lang) {
       <ul class="pf-marks">${t.brands.marks.map((m, i) => `<li><span class="mk">${MARKS[i]}</span><span>${m}</span></li>`).join("")}</ul>
       <figcaption>${es ? "Marcas recreadas para mostrar el tipo de trabajo; no son los logos de los clientes." : "Marks recreated to show the kind of work; they are not the clients' logos."}</figcaption>
     </figure>
-    ${beforeAfter(t, t.brands.before, t.brands.after)}
+    ${beforeAfter(t, t.brands.before, t.brands.after)}${whyBlock(lang, "brands")}
     <p class="pf-cta-line reveal">${btn(wa(lang, "design"), t.brands.cta)}</p>
   </div>
 </section>`;
@@ -524,6 +529,7 @@ export function portfolio(lang) {
         <p class="pf-ex-tag">${t.example}</p>
         <h3>${h}</h3>
         <dl class="pf-ex-ba"><div><dt>${t.before}</dt><dd>${ex.before}</dd></div><div><dt>${t.now}</dt><dd>${ex.after}</dd></div></dl>
+        <p class="pf-ex-why">${ex.why}</p>
       </div>
     </article>`;
   const more = `
@@ -532,8 +538,8 @@ export function portfolio(lang) {
     <h2 id="ejemplos-h" class="reveal">${t.more.h}</h2>
     <p class="lead reveal">${t.more.lead}</p>
     <div class="pf-ex-list">
-      ${exRow(t.more.rest.h, t.more.rest, kitchenScreen(lang), false)}
-      ${exRow(t.more.clinic.h, t.more.clinic, clinicScreen(lang), true)}
+      ${exRow(t.more.rest.h, { ...t.more.rest, why: WHY[lang].rest }, kitchenScreen(lang), false)}
+      ${exRow(t.more.clinic.h, { ...t.more.clinic, why: WHY[lang].clinic }, clinicScreen(lang), true)}
     </div>
   </div>
 </section>`;
