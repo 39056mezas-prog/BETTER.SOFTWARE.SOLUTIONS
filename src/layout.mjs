@@ -133,8 +133,8 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${SITE}/assets/img/og.png?v=2">
-<meta property="og:image:secure_url" content="${SITE}/assets/img/og.png?v=2">
+<meta property="og:image" content="${SITE}/assets/img/og.png?v=3">
+<meta property="og:image:secure_url" content="${SITE}/assets/img/og.png?v=3">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:alt" content="Better Software Solutions">
 <meta property="og:image:width" content="1200">
@@ -144,7 +144,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${title}">
 <meta name="twitter:description" content="${description}">
-<meta name="twitter:image" content="${SITE}/assets/img/og.png?v=2">
+<meta name="twitter:image" content="${SITE}/assets/img/og.png?v=3">
 <meta name="theme-color" content="#f6f3ec">
 <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/img/icon-512.png" type="image/png" sizes="512x512">

@@ -682,9 +682,9 @@ img.plate { background: #0d0d0f; padding: 0.55rem 1rem; border-radius: 0.75rem; 
 .hero .lead { max-width: 38em; }
 
 /* New BSS logo (PNG mask, follows currentColor) */
-.logo-mark { display: block; height: 38px; aspect-ratio: 1000 / 295; background: currentColor; -webkit-mask: url(/assets/img/bss-logo.png) center / contain no-repeat; mask: url(/assets/img/bss-logo.png) center / contain no-repeat; }
-.site-footer .logo-mark { height: 44px; }
-@media (max-width: 767px) { .logo-mark { height: 32px; } }
+.logo-mark { display: block; height: 34px; aspect-ratio: 1200 / 180; background: currentColor; -webkit-mask: url(/assets/img/bss-logo.png?v=3) center / contain no-repeat; mask: url(/assets/img/bss-logo.png?v=3) center / contain no-repeat; }
+.site-footer .logo-mark { height: 40px; }
+@media (max-width: 767px) { .logo-mark { height: 28px; } }
 @media (forced-colors: active) { .logo-mark { background: CanvasText; } }
 
 /* Nav: secondary "Get started" beside the primary demo button */
