@@ -61,6 +61,9 @@ const SERVICES = {
   ],
 };
 
+// Asset version: changes on every build so browsers never pair new HTML with cached CSS/JS.
+const V = Date.now().toString(36);
+
 const T = {
   es: {
     cta: "Agenda una demo", start: "Empieza ahora", skip: "Saltar al contenido", menu: "Menú", home: "Inicio",
@@ -177,9 +180,9 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/chat.css">
-${css.map((h) => `<link rel="stylesheet" href="${h}">`).join("\n")}
+<link rel="stylesheet" href="/assets/css/site.css?v=${V}">
+<link rel="stylesheet" href="/assets/css/chat.css?v=${V}">
+${css.map((h) => `<link rel="stylesheet" href="${h}?v=${V}">`).join("\n")}
 ${ld}
 </head>
 <body>
@@ -230,9 +233,9 @@ ${body}
   </div>
 </footer>
 <a class="wa-sticky" href="${wa(lang)}" target="_blank" rel="noopener">${ICON.chat}${t.cta}</a>
-<script src="/assets/js/site.js" defer></script>
-<script src="/assets/js/chat.js" defer></script>
-${js.map((h) => `<script src="${h}" defer></script>`).join("\n")}
+<script src="/assets/js/site.js?v=${V}" defer></script>
+<script src="/assets/js/chat.js?v=${V}" defer></script>
+${js.map((h) => `<script src="${h}?v=${V}" defer></script>`).join("\n")}
 </body>
 </html>`;
 }
