@@ -1,4 +1,4 @@
-// Portfolio (Portafolio). Replaces the old Casos, Pesqueras and Robot pages.
+// Soluciones / Solutions: services first, each shown in an anonymized example. Replaces Casos, Portafolio and Servicios.
 // No client names or logos. Every "screenshot" is an HTML/SVG recreation with sample data.
 // Old URLs redirect here: #pesquera, #robot, #marcas must keep existing in both languages.
 import { wa, btn } from "../layout.mjs";
@@ -13,24 +13,24 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const C = {
   es: {
     title: "Soluciones | BSS",
-    description: "Negocios que dejaron el papel: cómo trabajaban antes y cómo trabajan hoy.",
-    h1: "Negocios de siempre, trabajando sin papel.",
-    lead: "Lo que hacían a mano, lo que construimos y cómo trabajan hoy. No mostramos nombres ni logos: el negocio es de ellos. Aquí te enseñamos el cambio.",
-    indexLabel: "Proyectos en esta página",
+    description: "Software a la medida: apps de procesos, CRM con IA, reservas y tiendas en línea, y automatización.",
+    h1: "Software a la medida para dejar el papel.",
+    lead: "Lo que construimos y cómo se ve en negocios que ya lo usan. No mostramos nombres ni logos: el negocio es de ellos. Aquí te enseñamos el cambio.",
+    indexLabel: "Soluciones en esta página",
     note: "Las pantallas están recreadas con datos de ejemplo y sin marcas. El restaurante y el consultorio son ejemplos ilustrativos de lo que hacemos.",
     before: "Antes", now: "Ahora", built: "Lo que construimos", sample: "Pantallas recreadas con datos de ejemplo.",
     example: "Ejemplo ilustrativo",
     index: [
-      ["pesquera", "Exportadora de langosta viva", "Lotes en papel → app de rastreo"],
-      ["autos", "Yarda de autos", "Libretas → sistema y recepcionista virtual"],
-      ["club", "Club de pádel", "Reservas por teléfono → sitio 3D con reservas"],
-      ["robot", "Robot clasificador", "Separar a ojo → rangos que tú defines"],
-      ["marcas", "Negocios de servicio", "Imagen dispareja → una marca completa"],
-      ["ejemplos", "Restaurante y consultorio", "Libreta y agenda → pedidos y citas en línea"],
+      ["pesquera", "Apps para tus procesos", "Inventario, lotes, pedidos y embarques en un solo sistema. Ejemplo: exportadora de langosta."],
+      ["autos", "CRM y agente de ventas con IA", "Contesta WhatsApp y Messenger a cualquier hora y guarda cada prospecto. Ejemplo: yarda de autos."],
+      ["club", "Reservas, tienda y catálogo en línea", "Tus clientes reservan, compran o cotizan sin llamarte. Ejemplo: club de pádel."],
+      ["robot", "Automatización a la medida", "Cuando el trabajo manual es físico: clasificar por peso y tamaño. Ejemplo: robot clasificador."],
+      ["ejemplos", "Pedidos y citas en línea", "Para restaurantes, consultorios y negocios de servicio."],
+      ["marcas", "Sitio web y marca", "Lo complementamos con un sitio claro y una imagen seria."],
     ],
     fish: {
       h: "Una exportadora de langosta viva que dejó de buscar sus lotes entre papeles.",
-      lead: "En Ensenada. Cada lote de langosta roja viva se anotaba a mano y se pasaba a varias hojas de Excel. Hoy una sola app lo sigue de la recepción al embarque: tablets en planta, computadoras en la oficina.",
+      lead: "En Baja California. Cada lote de langosta roja viva se anotaba a mano y se pasaba a varias hojas de Excel. Hoy una sola app lo sigue de la recepción al embarque: tablets en planta, computadoras en la oficina.",
       before: ["Cada lote anotado en papel y vuelto a capturar en varias hojas de Excel.", "Para saber dónde estaba un lote había que preguntar o buscar en carpetas.", "Los papeles del embarque se armaban desde cero cada vez."],
       after: ["Una app sigue cada lote de la recepción al embarque.", "En planta se captura en la tablet; en la oficina se ve en la computadora.", "Todo el equipo ve el mismo lote al mismo tiempo."],
       built: [
@@ -85,24 +85,24 @@ const C = {
   },
   en: {
     title: "Solutions | BSS",
-    description: "Businesses that left paper behind: how they worked before and how they work now.",
-    h1: "Traditional businesses, working without paper.",
-    lead: "What they did by hand, what we built and how they work today. We don't show names or logos: the business is theirs. What we show you is the change.",
-    indexLabel: "Projects on this page",
+    description: "Custom software: process apps, AI CRM, online booking and stores, and automation.",
+    h1: "Custom software to leave paper behind.",
+    lead: "What we build and how it looks in businesses already using it. We don't show names or logos: the business is theirs. What we show you is the change.",
+    indexLabel: "Solutions on this page",
     note: "Screens are recreated with sample data and no branding. The restaurant and the clinic are illustrative examples of what we do.",
     before: "Before", now: "Now", built: "What we built", sample: "Screens recreated with sample data.",
     example: "Illustrative example",
     index: [
-      ["pesquera", "Live lobster exporter", "Lots on paper → tracking app"],
-      ["autos", "Car lot", "Notebooks → system and virtual receptionist"],
-      ["club", "Padel club", "Phone bookings → 3D site with booking"],
-      ["robot", "Sorting robot", "Sorting by eye → ranges you set"],
-      ["marcas", "Service businesses", "Patchy image → one complete brand"],
-      ["ejemplos", "Restaurant and clinic", "Notebook and diary → online orders and bookings"],
+      ["pesquera", "Process apps", "Inventory, lots, orders and shipments in one system. Example: lobster exporter."],
+      ["autos", "CRM and AI sales agent", "Answers WhatsApp and Messenger at any hour and keeps every lead. Example: car lot."],
+      ["club", "Online booking, store and catalog", "Customers book, buy or request a quote without calling. Example: padel club."],
+      ["robot", "Custom automation", "When the manual work is physical: sorting by weight and size. Example: sorting robot."],
+      ["ejemplos", "Online orders and appointments", "For restaurants, clinics and service businesses."],
+      ["marcas", "Website and brand", "We round it out with a clear site and a serious look."],
     ],
     fish: {
       h: "A live lobster exporter that stopped hunting for its lots through paperwork.",
-      lead: "In Ensenada. Every lot of live red lobster was written down by hand and retyped into several spreadsheets. Now one app follows it from intake to shipment: tablets on the plant floor, computers in the office.",
+      lead: "In Baja California. Every lot of live red lobster was written down by hand and retyped into several spreadsheets. Now one app follows it from intake to shipment: tablets on the plant floor, computers in the office.",
       before: ["Every lot written on paper, then retyped into several spreadsheets.", "Finding a lot meant asking around or digging through folders.", "Shipping paperwork was put together from scratch every time."],
       after: ["One app follows every lot from intake to shipment.", "The floor enters data on a tablet; the office sees it on a computer.", "The whole team sees the same lot at the same time."],
       built: [
@@ -544,7 +544,7 @@ export function portfolio(lang) {
   </div>
 </section>`;
 
-  const body = hero + fish + cars + club + robot + brands + more + ideasForm(lang) +
+  const body = hero + fish + cars + club + robot + more + brands + ideasForm(lang) +
     ctaBand({ lang, title: t.closing.title, text: t.closing.text, button: t.closing.button });
 
   return { key: "portfolio", title: t.title, description: t.description, body, css: ["/assets/css/portfolio.css"], js: ["/assets/js/portfolio.js"] };

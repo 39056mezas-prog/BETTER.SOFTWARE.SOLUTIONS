@@ -1,0 +1,32 @@
+/* How we work: flow diagram */
+.hwf-sec { padding-top: clamp(1rem, 3vw, 2rem); }
+.hwf { --n: 6; position: relative; align-items: start; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: clamp(0.75rem, 1.6vw, 1.25rem); }
+.hwf-track { position: absolute; left: calc(100% / var(--n) / 2); right: calc(100% / var(--n) / 2); top: 22px; height: 2px; background: var(--line); border-radius: 2px; }
+.hwf-fill { position: absolute; inset: 0 auto 0 0; width: 100%; background: var(--blue); border-radius: inherit; transform-origin: left center; transform: scaleX(var(--p, 1)); transition: transform 0.9s var(--ease); }
+.hwf-step { position: relative; display: grid; justify-items: center; gap: 1rem; }
+.hwf-node { position: relative; z-index: 1; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-family: var(--mono); font-size: 0.78rem; background: var(--white); border: 1.5px solid var(--line); color: var(--silver); transition: background 0.4s, color 0.4s, border-color 0.4s, transform 0.4s var(--ease); }
+.hwf-card { width: 100%; padding: 1.1rem 1rem 1.2rem; background: var(--white); border: 1px solid var(--line); border-radius: 16px; transition: border-color 0.4s, box-shadow 0.4s, transform 0.4s var(--ease); }
+.hwf-when { display: block; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.04em; color: var(--silver); margin-bottom: 0.5rem; }
+.hwf-card h2 { font-family: var(--font); font-size: 1.08rem; font-weight: 600; letter-spacing: 0; margin: 0 0 0.4rem; }
+.hwf-card p { margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--text-gray); }
+.hwf-loop { list-style: none; margin: 0.9rem 0 0; padding: 0.7rem 0 0; border-top: 1px dashed var(--line); display: grid; gap: 0.35rem; }
+.hwf-loop li { font-size: 0.8rem; color: var(--ink); display: flex; align-items: center; gap: 0.45rem; }
+.hwf-loop li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--blue); flex: none; transition: background 0.3s; }
+.hwf-loop li.on::before { background: var(--blue); }
+
+/* Lit state (set by flow.js); without JS everything is lit */
+.hwf.js .hwf-step:not(.lit) .hwf-card { opacity: 0.55; }
+.hwf-step.lit .hwf-node, .hwf:not(.js) .hwf-node { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.hwf-step.now .hwf-node { background: var(--blue); border-color: var(--blue); transform: scale(1.12); }
+.hwf-step.now .hwf-card { border-color: var(--blue); box-shadow: 0 18px 40px -24px rgba(30, 60, 200, 0.45); transform: translateY(-4px); }
+.hwf.js .hwf-card { transition: opacity 0.5s, border-color 0.4s, box-shadow 0.4s, transform 0.4s var(--ease); }
+
+@media (max-width: 1000px) {
+  .hwf { grid-template-columns: 1fr; gap: 1rem; }
+  .hwf-track { left: 22px; right: auto; top: 23px; bottom: 23px; width: 2px; height: auto; }
+  .hwf-fill { inset: 0 0 auto 0; width: 100%; height: 100%; transform-origin: center top; transform: scaleY(var(--p, 1)); }
+  .hwf-step { grid-template-columns: 46px 1fr; justify-items: stretch; align-items: start; gap: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hwf-fill, .hwf-node, .hwf-card { transition: none; }
+}

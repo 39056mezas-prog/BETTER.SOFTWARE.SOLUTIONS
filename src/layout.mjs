@@ -31,23 +31,22 @@ export const wa = (lang, key = "default") =>
 export const ROUTES = {
   home: { es: "/", en: "/en/" },
   portfolio: { es: "/soluciones/", en: "/en/solutions/" },
-  services: { es: "/servicios/", en: "/en/services/" },
   process: { es: "/como-trabajamos/", en: "/en/how-we-work/" },
   contact: { es: "/contacto/", en: "/en/contact/" },
   privacy: { es: "/aviso-de-privacidad/", en: "/en/privacy/" },
 };
 
 const NAV = {
-  es: [["portfolio", "Soluciones"], ["services", "Servicios"], ["process", "Cómo trabajamos"], ["contact", "Contacto"]],
-  en: [["portfolio", "Solutions"], ["services", "Services"], ["process", "How we work"], ["contact", "Contact"]],
+  es: [["portfolio", "Soluciones"], ["process", "Cómo trabajamos"], ["contact", "Contacto"]],
+  en: [["portfolio", "Solutions"], ["process", "How we work"], ["contact", "Contact"]],
 };
 
 const T = {
   es: {
     cta: "Agenda una demo", start: "Empieza ahora", skip: "Saltar al contenido", menu: "Menú", home: "Inicio",
     langLabel: "Read in English", langShort: "EN",
-    footTag: "Software y diseño para empresas en México y Estados Unidos. Ensenada, Baja California.",
-    hours: "Atención 24 horas por WhatsApp",
+    footTag: "Software a la medida para empresas en México y Estados Unidos. Desde Baja California.",
+    hours: "Nuestro asistente te atiende a cualquier hora",
     pages: "Páginas", contact: "Contacto", social: "Redes",
     privacy: "Aviso de privacidad",
     terms: "La información de este sitio es general. Cada proyecto se define por escrito en su propuesta.",
@@ -57,8 +56,8 @@ const T = {
   en: {
     cta: "Book a demo", start: "Get started", skip: "Skip to content", menu: "Menu", home: "Home",
     langLabel: "Leer en español", langShort: "ES",
-    footTag: "Software and design for businesses in Mexico and the US. Based in Ensenada, Baja California.",
-    hours: "Available 24 hours on WhatsApp",
+    footTag: "Custom software for businesses in Mexico and the US. Based in Baja California.",
+    hours: "Our assistant is available any time",
     pages: "Pages", contact: "Contact", social: "Social",
     privacy: "Privacy notice",
     terms: "The information on this site is general. Every project is defined in writing in its proposal.",
@@ -104,8 +103,7 @@ export function layout({ lang, key, title, description, body, schema = [], noind
     url: SITE + "/",
     logo: SITE + "/assets/img/bss-logo-horizontal.png",
     image: SITE + "/assets/img/og.png",
-    telephone: "+" + PHONE,
-    address: { "@type": "PostalAddress", addressLocality: "Ensenada", addressRegion: "Baja California", addressCountry: "MX" },
+    address: { "@type": "PostalAddress", addressRegion: "Baja California", addressCountry: "MX" },
     geo: { "@type": "GeoCoordinates", latitude: 31.8667, longitude: -116.5964 },
     areaServed: [{ "@type": "Country", name: "México" }, { "@type": "Country", name: "United States" }],
     openingHoursSpecification: {
@@ -189,7 +187,8 @@ ${body}
       <div>
         <div class="h">${t.contact}</div>
         <ul>
-          <li><a href="${wa(lang)}" target="_blank" rel="noopener">${PHONE_DISPLAY}</a></li>
+          <li><button type="button" class="foot-chat" data-open-chat>${lang === "es" ? "Chatea con nuestro asistente" : "Chat with our assistant"}</button></li>
+          <li><a href="${wa(lang)}" target="_blank" rel="noopener">WhatsApp</a></li>
           <li><a href="mailto:${PRIVACY_EMAIL}">${PRIVACY_EMAIL}</a></li>
         </ul>
         <p style="margin-top:.5rem">${t.hours}</p>

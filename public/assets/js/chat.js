@@ -24,7 +24,7 @@
     greet: "Hi! I'm Papelito, the sheet of paper that went digital. I help businesses get paper out of their operation. What would you like to know?",
     q: { what: "What can you do for my business?", price: "How much does it cost?", ex: "See examples", how: "How do you work?", lead: "I want a proposal", wa: "Talk on WhatsApp" },
     a: {
-      what: "We build custom process apps (inventory, orders, lots, shipments), a CRM with an AI virtual receptionist on WhatsApp and Messenger, websites (also in 3D), an online store or export catalog, and brand design. It works on tablet, phone and computer. First we learn how you operate, then we build. <a href=\"/en/services/\">See services</a>",
+      what: "We build custom process apps (inventory, orders, lots, shipments), a CRM with an AI virtual receptionist on WhatsApp and Messenger, online booking, stores and export catalogs, and automation. Websites and branding too, if you need them. It works on tablet, phone and computer. First we learn how you operate, then we build. <a href=\"/en/solutions/\">See solutions</a>",
       price: "It depends on the project. We don't have list prices: first we understand your business, then we send you a written proposal with what we'll build, in what order and what it costs.",
       ex: "Our solutions page shows what each business did by hand, what we built and how they work today. <a href=\"/en/solutions/\">See solutions</a>",
       how: "Four steps: 1. We talk about your operation. 2. We send a written proposal. 3. We build and show you progress often. 4. We train your team and stay with you. After delivery, the monthly plan covers hosting and domain, security updates and backups, small changes every month and support on WhatsApp."
@@ -56,7 +56,7 @@
     greet: "¡Hola! Soy Papelito, la hoja de papel que se volvió digital. Ayudo a los negocios a sacar el papel de su operación. ¿Qué te gustaría saber?",
     q: { what: "¿Qué pueden hacer por mi negocio?", price: "¿Cuánto cuesta?", ex: "Ver ejemplos", how: "¿Cómo trabajan?", lead: "Quiero una propuesta", wa: "Hablar por WhatsApp" },
     a: {
-      what: "Hacemos apps de procesos a la medida (inventario, pedidos, lotes, embarques), CRM con recepcionista virtual con IA en WhatsApp y Messenger, sitios web (también en 3D), tienda en línea o catálogo de exportación y diseño de marca. Funciona en tablet, celular y computadora. Primero entendemos tu operación, después construimos. <a href=\"/servicios/\">Ver servicios</a>",
+      what: "Hacemos apps de procesos a la medida (inventario, pedidos, lotes, embarques), CRM con recepcionista virtual con IA en WhatsApp y Messenger, reservas, tienda y catálogo en línea, y automatización. También sitio web y marca si los necesitas. Funciona en tablet, celular y computadora. Primero entendemos tu operación, después construimos. <a href=\"/soluciones/\">Ver soluciones</a>",
       price: "Depende del proyecto. No manejamos precios de lista: primero entendemos tu negocio y luego te mandamos una propuesta por escrito con qué vamos a construir, en qué orden y cuánto cuesta.",
       ex: "En Soluciones ves lo que cada negocio hacía a mano, lo que construimos y cómo trabaja hoy. <a href=\"/soluciones/\">Ver soluciones</a>",
       how: "Cuatro pasos: 1. Platicamos de tu operación. 2. Te mandamos una propuesta por escrito. 3. Construimos y te enseñamos avances seguido. 4. Capacitamos a tu equipo y seguimos contigo. Después de entregar, el plan mensual incluye hosting y dominio, actualizaciones de seguridad y respaldos, cambios pequeños cada mes y atención por WhatsApp."
@@ -380,6 +380,15 @@
     mascotBtn.focus();
   };
   mascotBtn.addEventListener("click", open);
+  // Any element with data-open-chat opens the assistant (footer, contact page, CTAs).
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-open-chat]");
+    if (!t) return;
+    e.preventDefault();
+    launch.hidden = false; launch.classList.add("in");
+    try { sessionStorage.removeItem("pc-dismissed"); } catch (err) {}
+    open();
+  });
   panel.querySelector(".pc-close").addEventListener("click", close);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) close(); });
   launch.querySelector(".pc-dismiss").addEventListener("click", function () {

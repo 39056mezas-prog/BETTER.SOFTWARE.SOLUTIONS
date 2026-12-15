@@ -74,6 +74,16 @@
       "source": "/en/portfolio/",
       "destination": "/en/solutions/",
       "permanent": true
+    },
+    {
+      "source": "/servicios/",
+      "destination": "/soluciones/",
+      "permanent": true
+    },
+    {
+      "source": "/en/services/",
+      "destination": "/en/solutions/",
+      "permanent": true
     }
   ]
 }

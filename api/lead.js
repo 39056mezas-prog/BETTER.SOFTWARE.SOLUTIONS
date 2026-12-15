@@ -82,8 +82,8 @@ export default async function handler(req, res) {
         to: [lead.email],
         subject: en ? "We got your request · BSS" : "Recibimos tu solicitud · BSS",
         text: en
-          ? `Hi ${lead.name},\n\nThanks for writing to BSS. We received your request and someone from our team will reach out soon to understand your business. Every project is quoted in writing.\n\nBSS · Better Software Solutions\nEnsenada, Baja California`
-          : `Hola ${lead.name}:\n\nGracias por escribir a BSS. Recibimos tu solicitud y alguien del equipo te contactará pronto para entender tu negocio. Cada proyecto se cotiza por escrito.\n\nBSS · Better Software Solutions\nEnsenada, Baja California`,
+          ? `Hi ${lead.name},\n\nThanks for writing to BSS. We received your request and someone from our team will reach out soon to understand your business. Every project is quoted in writing.\n\nBSS · Better Software Solutions\nBaja California`
+          : `Hola ${lead.name}:\n\nGracias por escribir a BSS. Recibimos tu solicitud y alguien del equipo te contactará pronto para entender tu negocio. Cada proyecto se cotiza por escrito.\n\nBSS · Better Software Solutions\nBaja California`,
       }));
     }
   }

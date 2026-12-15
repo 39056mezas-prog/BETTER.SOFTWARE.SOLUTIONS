@@ -103,19 +103,6 @@ const SEED = {
 const S = {
   es: [
     {
-      tab: "Tacoma 2019", tabSub: "WhatsApp · 16:02", chan: "wa", chanName: "WhatsApp",
-      name: "Daniel Ríos", ini: "DR", phone: "+52 646 ••• 4821", owner: "Jorge A.", clock: "16:02",
-      car: "Toyota Tacoma TRD Sport 2019", inv: "INV-0419", km: "68,400 km", price: "$489,000", color: "Gris",
-      steps: [
-        { w: "c", t: "16:02", text: "Hola, ¿sigue disponible la Tacoma 2019 gris?", st: 0, log: "Mensaje entrante por WhatsApp" },
-        { w: "b", t: "16:02", text: "¡Hola, Daniel! Sí, sigue disponible: Tacoma TRD Sport 2019, 68,400 km, $489,000. ¿Te gustaría venir a manejarla?", st: 1, log: "Contestó la recepcionista virtual", car: 1 },
-        { w: "c", t: "16:03", text: "Sí, ¿qué horarios tienen mañana?" },
-        { w: "b", t: "16:03", text: "Mañana martes tengo libre:", ch: ["10:30", "12:00", "17:00"], pick: 1 },
-        { w: "c", t: "16:04", text: "A las {x}, porfa" },
-        { w: "b", t: "16:04", text: "Listo, Daniel. Tu prueba de manejo quedó el martes 15 a las {x}. Te mando la ubicación y un recordatorio una hora antes.", st: 2, log: "Prueba de manejo agendada · Jorge A.", appt: "Mar 15 dic · {x}" },
-      ],
-    },
-    {
       tab: "CR-V 2018", tabSub: "Messenger · 11:47", chan: "ms", chanName: "Messenger",
       name: "Mariana López", ini: "ML", phone: "Facebook Messenger", owner: "Ana S.", clock: "11:47",
       car: "Honda CR-V EX 2018", inv: "INV-0388", km: "81,200 km", price: "$369,000", color: "Blanco",
@@ -129,8 +116,21 @@ const S = {
       ],
     },
     {
+      tab: "Tacoma 2019", tabSub: "WhatsApp · 16:02", chan: "wa", chanName: "WhatsApp",
+      name: "Daniel Ríos", ini: "DR", phone: "+52 664 ••• 4821", owner: "Jorge A.", clock: "16:02",
+      car: "Toyota Tacoma TRD Sport 2019", inv: "INV-0419", km: "68,400 km", price: "$489,000", color: "Gris",
+      steps: [
+        { w: "c", t: "16:02", text: "Hola, ¿sigue disponible la Tacoma 2019 gris?", st: 0, log: "Mensaje entrante por WhatsApp" },
+        { w: "b", t: "16:02", text: "¡Hola, Daniel! Sí, sigue disponible: Tacoma TRD Sport 2019, 68,400 km, $489,000. ¿Te gustaría venir a manejarla?", st: 1, log: "Contestó la recepcionista virtual", car: 1 },
+        { w: "c", t: "16:03", text: "Sí, ¿qué horarios tienen mañana?" },
+        { w: "b", t: "16:03", text: "Mañana martes tengo libre:", ch: ["10:30", "12:00", "17:00"], pick: 1 },
+        { w: "c", t: "16:04", text: "A las {x}, porfa" },
+        { w: "b", t: "16:04", text: "Listo, Daniel. Tu prueba de manejo quedó el martes 15 a las {x}. Te mando la ubicación y un recordatorio una hora antes.", st: 2, log: "Prueba de manejo agendada · Jorge A.", appt: "Mar 15 dic · {x}" },
+      ],
+    },
+    {
       tab: "Sentra 2020", tabSub: "WhatsApp · 23:47", chan: "wa", chanName: "WhatsApp",
-      name: "Héctor Gil", ini: "HG", phone: "+52 646 ••• 1307", owner: "Jorge A.", clock: "23:47",
+      name: "Héctor Gil", ini: "HG", phone: "+52 664 ••• 1307", owner: "Jorge A.", clock: "23:47",
       car: "Nissan Sentra Advance 2020", inv: "INV-0452", km: "54,900 km", price: "$279,000", color: "Rojo",
       steps: [
         { w: "c", t: "23:47", text: "¿Me mandan fotos del interior del Sentra rojo?", st: 0, log: "Mensaje entrante por WhatsApp · fuera de horario" },
@@ -143,19 +143,6 @@ const S = {
     },
   ],
   en: [
-    {
-      tab: "Tacoma 2019", tabSub: "WhatsApp · 4:02 pm", chan: "wa", chanName: "WhatsApp",
-      name: "Daniel Ríos", ini: "DR", phone: "+52 646 ••• 4821", owner: "Jorge A.", clock: "16:02",
-      car: "Toyota Tacoma TRD Sport 2019", inv: "INV-0419", km: "68,400 km", price: "$489,000", color: "Gray",
-      steps: [
-        { w: "c", t: "16:02", text: "Hi, is the gray 2019 Tacoma still available?", st: 0, log: "Incoming WhatsApp message" },
-        { w: "b", t: "16:02", text: "Hi Daniel! Yes, it is: 2019 Tacoma TRD Sport, 68,400 km, $489,000 MXN. Would you like to come test drive it?", st: 1, log: "Virtual receptionist replied", car: 1 },
-        { w: "c", t: "16:03", text: "Yes, what times do you have tomorrow?" },
-        { w: "b", t: "16:03", text: "Tomorrow, Tuesday, I have:", ch: ["10:30", "12:00", "17:00"], pick: 1 },
-        { w: "c", t: "16:04", text: "{x} please" },
-        { w: "b", t: "16:04", text: "Done, Daniel. Your test drive is set for Tuesday the 15th at {x}. I'll send the location and a reminder one hour before.", st: 2, log: "Test drive booked · Jorge A.", appt: "Tue Dec 15 · {x}" },
-      ],
-    },
     {
       tab: "CR-V 2018", tabSub: "Messenger · 11:47 am", chan: "ms", chanName: "Messenger",
       name: "Mariana López", ini: "ML", phone: "Facebook Messenger", owner: "Ana S.", clock: "11:47",
@@ -170,8 +157,21 @@ const S = {
       ],
     },
     {
+      tab: "Tacoma 2019", tabSub: "WhatsApp · 4:02 pm", chan: "wa", chanName: "WhatsApp",
+      name: "Daniel Ríos", ini: "DR", phone: "+52 664 ••• 4821", owner: "Jorge A.", clock: "16:02",
+      car: "Toyota Tacoma TRD Sport 2019", inv: "INV-0419", km: "68,400 km", price: "$489,000", color: "Gray",
+      steps: [
+        { w: "c", t: "16:02", text: "Hi, is the gray 2019 Tacoma still available?", st: 0, log: "Incoming WhatsApp message" },
+        { w: "b", t: "16:02", text: "Hi Daniel! Yes, it is: 2019 Tacoma TRD Sport, 68,400 km, $489,000 MXN. Would you like to come test drive it?", st: 1, log: "Virtual receptionist replied", car: 1 },
+        { w: "c", t: "16:03", text: "Yes, what times do you have tomorrow?" },
+        { w: "b", t: "16:03", text: "Tomorrow, Tuesday, I have:", ch: ["10:30", "12:00", "17:00"], pick: 1 },
+        { w: "c", t: "16:04", text: "{x} please" },
+        { w: "b", t: "16:04", text: "Done, Daniel. Your test drive is set for Tuesday the 15th at {x}. I'll send the location and a reminder one hour before.", st: 2, log: "Test drive booked · Jorge A.", appt: "Tue Dec 15 · {x}" },
+      ],
+    },
+    {
       tab: "Sentra 2020", tabSub: "WhatsApp · 11:47 pm", chan: "wa", chanName: "WhatsApp",
-      name: "Héctor Gil", ini: "HG", phone: "+52 646 ••• 1307", owner: "Jorge A.", clock: "23:47",
+      name: "Héctor Gil", ini: "HG", phone: "+52 664 ••• 1307", owner: "Jorge A.", clock: "23:47",
       car: "Nissan Sentra Advance 2020", inv: "INV-0452", km: "54,900 km", price: "$279,000", color: "Red",
       steps: [
         { w: "c", t: "23:47", text: "Can you send photos of the red Sentra's interior?", st: 0, log: "Incoming WhatsApp message · after hours" },
@@ -210,12 +210,12 @@ export const crmDemo = (lang) => {
 
     <p class="sr-only">${c.summary}</p>
 
-    <div class="crm-stage" data-crm data-scenario="0" data-chan="wa">
+    <div class="crm-stage" data-crm data-scenario="0" data-chan="${S[lang][0].chan}">
       <div class="crm-phone" aria-label="${esc(c.biz)} · ${esc(c.online)}" role="group">
         <div class="phone-frame">
           <div class="phone-screen">
             <div class="phone-status" aria-hidden="true">
-              <span class="crm-num" data-clock>16:02</span>
+              <span class="crm-num" data-clock>${S[lang][0].clock}</span>
               <span class="phone-island"></span>
               <span class="phone-sys"><i class="sig"><b></b><b></b><b></b><b></b></i><i class="bat"><b></b></i></span>
             </div>
@@ -223,7 +223,7 @@ export const crmDemo = (lang) => {
               <span class="chat-back" aria-hidden="true">${I.back}</span>
               <span class="chat-avatar" aria-hidden="true">${I.car}</span>
               <span class="chat-who"><strong>${c.biz}</strong><span>${c.online}</span></span>
-              <span class="chat-chan" data-chan-name aria-hidden="true">WhatsApp</span>
+              <span class="chat-chan" data-chan-name aria-hidden="true">${S[lang][0].chanName}</span>
             </div>
             <div class="chat-body">
               <div class="chat-log" role="log" aria-live="polite" aria-relevant="additions" data-log>

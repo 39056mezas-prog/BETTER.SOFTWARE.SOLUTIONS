@@ -209,6 +209,7 @@
     if (reduce) return final(i);
     var tok = prepare(i), s = SC[i], x = "";
     setToggle();
+    var started = performance.now();
     var k = 0;
     var next = function () {
       if (k >= s.steps.length) return done();
@@ -232,7 +233,8 @@
       finished = true;
       setToggle();
       if (interacted) return;
-      return sleep(5200, tok).then(function () {
+      // Each conversation stays on screen about 30 s before the next channel takes over.
+      return sleep(Math.max(5200, 30000 - (performance.now() - started)), tok).then(function () {
         var n = (i + 1) % SC.length;
         if (n === 0) resetBoard();
         play(n);
