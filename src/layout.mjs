@@ -9,13 +9,15 @@ export const PRIVACY_EMAIL = "privacy@bettersoftwaresolutions.org";
 
 export const MSG = {
   es: {
-    default: "Hola, quiero cotizar un sistema para mi empresa.",
+    default: "Hola, quiero agendar una demo para ver cómo pueden ayudar a mi negocio.",
+    quote: "Hola, quiero cotizar un sistema para mi empresa.",
     seafood: "Hola, tengo una empresa pesquera y quiero cotizar un sistema.",
     robot: "Hola, quiero saber más del robot clasificador.",
     design: "Hola, quiero cotizar diseño de marca y sitio web para mi empresa.",
   },
   en: {
-    default: "Hi, I'd like a quote for a system for my company.",
+    default: "Hi, I'd like to book a demo to see how you can help my business.",
+    quote: "Hi, I'd like a quote for a system for my company.",
     seafood: "Hi, I run a seafood company and I'd like a quote for a system.",
     robot: "Hi, I'd like to know more about the sorting robot.",
     design: "Hi, I'd like a quote for brand design and a website for my company.",
@@ -28,39 +30,39 @@ export const wa = (lang, key = "default") =>
 // Route table: page key -> path per language
 export const ROUTES = {
   home: { es: "/", en: "/en/" },
-  solutions: { es: "/soluciones/", en: "/en/solutions/" },
-  portfolio: { es: "/portafolio/", en: "/en/portfolio/" },
+  portfolio: { es: "/soluciones/", en: "/en/solutions/" },
+  services: { es: "/servicios/", en: "/en/services/" },
   process: { es: "/como-trabajamos/", en: "/en/how-we-work/" },
   contact: { es: "/contacto/", en: "/en/contact/" },
   privacy: { es: "/aviso-de-privacidad/", en: "/en/privacy/" },
 };
 
 const NAV = {
-  es: [["solutions", "Soluciones"], ["portfolio", "Portafolio"], ["process", "Cómo trabajamos"], ["contact", "Contacto"]],
-  en: [["solutions", "Solutions"], ["portfolio", "Portfolio"], ["process", "How we work"], ["contact", "Contact"]],
+  es: [["portfolio", "Soluciones"], ["services", "Servicios"], ["process", "Cómo trabajamos"], ["contact", "Contacto"]],
+  en: [["portfolio", "Solutions"], ["services", "Services"], ["process", "How we work"], ["contact", "Contact"]],
 };
 
 const T = {
   es: {
-    cta: "Escríbenos por WhatsApp", skip: "Saltar al contenido", menu: "Menú", home: "Inicio",
+    cta: "Agenda una demo", start: "Empieza ahora", skip: "Saltar al contenido", menu: "Menú", home: "Inicio",
     langLabel: "Read in English", langShort: "EN",
     footTag: "Software y diseño para empresas en México y Estados Unidos. Ensenada, Baja California.",
     hours: "Atención 24 horas por WhatsApp",
     pages: "Páginas", contact: "Contacto", social: "Redes",
     privacy: "Aviso de privacidad",
     terms: "La información de este sitio es general. Cada proyecto se define por escrito en su propuesta.",
-    sticky: "WhatsApp",
+    sticky: "Agenda una demo",
     newTab: "(abre WhatsApp en una pestaña nueva)",
   },
   en: {
-    cta: "Message us on WhatsApp", skip: "Skip to content", menu: "Menu", home: "Home",
+    cta: "Book a demo", start: "Get started", skip: "Skip to content", menu: "Menu", home: "Home",
     langLabel: "Leer en español", langShort: "ES",
     footTag: "Software and design for businesses in Mexico and the US. Based in Ensenada, Baja California.",
     hours: "Available 24 hours on WhatsApp",
     pages: "Pages", contact: "Contact", social: "Social",
     privacy: "Privacy notice",
     terms: "The information on this site is general. Every project is defined in writing in its proposal.",
-    sticky: "WhatsApp",
+    sticky: "Book a demo",
     newTab: "(opens WhatsApp in a new tab)",
   },
 };
@@ -163,12 +165,13 @@ ${ld}
     <ul class="nav-links">${navItems}</ul>
     <div class="nav-right">
       <a class="lang" href="${ROUTES[key][other]}" hreflang="${other}" lang="${other}" aria-label="${t.langLabel}">${t.langShort}</a>
-      ${btn(wa(lang), "WhatsApp", "small")}
+      <a class="nav-start" href="${ROUTES.home[lang]}#ideas">${t.start}</a>
+      ${btn(wa(lang), t.cta, "small")}
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="${t.menu}"><span></span><span></span></button>
     </div>
   </nav>
 </header>
-<div class="mobile-menu" id="mobile-menu" aria-hidden="true">${mobileItems}<a href="${ROUTES[key][other]}" lang="${other}">${lang === "es" ? "English" : "Español"}</a><a class="menu-cta" href="${wa(lang)}" target="_blank" rel="noopener">${t.cta}</a></div>
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">${mobileItems}<a href="${ROUTES[key][other]}" lang="${other}">${lang === "es" ? "English" : "Español"}</a><a href="${ROUTES.home[lang]}#ideas">${t.start}</a><a class="menu-cta" href="${wa(lang)}" target="_blank" rel="noopener">${t.cta}</a></div>
 <main id="main">
 ${body}
 </main>

@@ -17,32 +17,32 @@
   "redirects": [
     {
       "source": "/casos/",
-      "destination": "/portafolio/",
+      "destination": "/soluciones/",
       "permanent": true
     },
     {
       "source": "/en/cases/",
-      "destination": "/en/portfolio/",
+      "destination": "/en/solutions/",
       "permanent": true
     },
     {
       "source": "/pesqueras/",
-      "destination": "/portafolio/#pesquera",
+      "destination": "/soluciones/#pesquera",
       "permanent": true
     },
     {
       "source": "/en/seafood/",
-      "destination": "/en/portfolio/#pesquera",
+      "destination": "/en/solutions/#pesquera",
       "permanent": true
     },
     {
       "source": "/robot-clasificador/",
-      "destination": "/portafolio/#robot",
+      "destination": "/soluciones/#robot",
       "permanent": true
     },
     {
       "source": "/en/sorting-robot/",
-      "destination": "/en/portfolio/#robot",
+      "destination": "/en/solutions/#robot",
       "permanent": true
     },
     {
@@ -57,12 +57,22 @@
     },
     {
       "source": "/master-graphics/",
-      "destination": "/portafolio/#marcas",
+      "destination": "/soluciones/#marcas",
       "permanent": true
     },
     {
       "source": "/en/master-graphics/",
-      "destination": "/en/portfolio/#marcas",
+      "destination": "/en/solutions/#marcas",
+      "permanent": true
+    },
+    {
+      "source": "/portafolio/",
+      "destination": "/soluciones/",
+      "permanent": true
+    },
+    {
+      "source": "/en/portfolio/",
+      "destination": "/en/solutions/",
       "permanent": true
     }
   ]

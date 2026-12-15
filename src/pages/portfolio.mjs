@@ -12,7 +12,7 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 /* ---------- Copy ---------- */
 const C = {
   es: {
-    title: "Portafolio | BSS",
+    title: "Soluciones | BSS",
     description: "Negocios que dejaron el papel: cómo trabajaban antes y cómo trabajan hoy.",
     h1: "Negocios de siempre, trabajando sin papel.",
     lead: "Lo que hacían a mano, lo que construimos y cómo trabajan hoy. No mostramos nombres ni logos: el negocio es de ellos. Aquí te enseñamos el cambio.",
@@ -81,10 +81,10 @@ const C = {
       rest: { h: "Un restaurante que cambió la libreta de pedidos por una app.", before: "El mesero anota en libreta y la cocina descifra la letra.", after: "El pedido llega a la pantalla de cocina en orden, y la cuenta sale sola." },
       clinic: { h: "Un consultorio que dejó de agendar citas por teléfono.", before: "Citas por teléfono en una agenda de papel; pacientes que olvidan su cita.", after: "Citas en línea y un recordatorio por WhatsApp un día antes." },
     },
-    closing: { title: "¿Qué sigue haciéndose en papel en tu negocio?", text: "Cuéntanos por WhatsApp. Te decimos qué podemos digitalizar y por dónde empezar.", button: "Escríbenos por WhatsApp" },
+    closing: { title: "¿Qué sigue haciéndose en papel en tu negocio?", text: "Cuéntanos por WhatsApp. Te decimos qué podemos digitalizar y por dónde empezar.", button: "Agenda una demo" },
   },
   en: {
-    title: "Portfolio | BSS",
+    title: "Solutions | BSS",
     description: "Businesses that left paper behind: how they worked before and how they work now.",
     h1: "Traditional businesses, working without paper.",
     lead: "What they did by hand, what we built and how they work today. We don't show names or logos: the business is theirs. What we show you is the change.",
@@ -153,7 +153,7 @@ const C = {
       rest: { h: "A restaurant that swapped the order notebook for an app.", before: "The waiter writes in a notebook and the kitchen deciphers the handwriting.", after: "Orders reach the kitchen screen in sequence, and the bill adds itself up." },
       clinic: { h: "A clinic that stopped booking appointments by phone.", before: "Bookings by phone in a paper diary; patients forget their appointment.", after: "Online booking and a WhatsApp reminder the day before." },
     },
-    closing: { title: "What is your business still doing on paper?", text: "Tell us on WhatsApp. We'll tell you what we can digitize and where to start.", button: "Message us on WhatsApp" },
+    closing: { title: "What is your business still doing on paper?", text: "Tell us on WhatsApp. We'll tell you what we can digitize and where to start.", button: "Book a demo" },
   },
 };
 

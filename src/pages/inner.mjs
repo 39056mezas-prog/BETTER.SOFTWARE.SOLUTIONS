@@ -1,7 +1,7 @@
 import { wa, btn, ROUTES, PHONE_DISPLAY, PRIVACY_EMAIL } from "../layout.mjs";
 import { pageHero, ledger, bullets, section, ctaBand, confirm, ideasForm } from "../blocks.mjs";
 
-const CTA = { es: "Escríbenos por WhatsApp", en: "Message us on WhatsApp" };
+const CTA = { es: "Agenda una demo", en: "Book a demo" };
 const QUOTE = { es: "Pide una cotización", en: "Get a quote" };
 
 /* ---------------- Soluciones ---------------- */
@@ -24,13 +24,13 @@ export function solutions(lang) {
       ];
   const withCta = items.map((it, i) => [it[0], it[1], `<p class="item-cta"><a class="link-arrow" href="${wa(lang, i === 4 ? "design" : "default")}" target="_blank" rel="noopener">${QUOTE[lang]}</a></p>`]);
   return {
-    key: "solutions",
-    title: es ? "Soluciones | BSS" : "Solutions | BSS",
+    key: "services",
+    title: es ? "Servicios | BSS" : "Services | BSS",
     description: es
       ? "Apps, sitios web, CRM con IA y marca, hechos a la medida."
       : "Apps, websites, AI CRM and branding, custom built.",
     body:
-      pageHero({ label: es ? "Soluciones" : "Solutions", h1: es ? "Lo que construimos para tu negocio." : "What we build for your business.", lead: es ? "Cada sistema se hace a la medida. Primero entendemos tu operación, después construimos." : "Every system is custom. First we learn how you operate, then we build." }) +
+      pageHero({ label: es ? "Servicios" : "Services", h1: es ? "Lo que construimos para tu negocio." : "What we build for your business.", lead: es ? "Cada sistema se hace a la medida. Primero entendemos tu operación, después construimos." : "Every system is custom. First we learn how you operate, then we build." }) +
       section({ body: ledger(withCta, { h: "h2" }) }) +
       ctaBand({ lang, title: es ? "¿Cuál necesitas primero?" : "Which one do you need first?", text: es ? "Cuéntanos por WhatsApp y te decimos por dónde empezar." : "Tell us on WhatsApp and we'll tell you where to start.", button: CTA[lang] }),
   };

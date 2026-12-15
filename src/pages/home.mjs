@@ -6,11 +6,11 @@ import { crmDemo } from "../sections/crm.mjs";
 const C = {
   es: {
     title: "Saca el papel de tu negocio | BSS",
-    description: "Convertimos tus libretas, papeles y Excel en sistemas digitales.",
+    description: "Software a la medida para dejar el papel: apps, CRM con IA y automatización.",
     eyebrow: "Procesos modernos para negocios tradicionales",
     h1: "Saca el papel de tu negocio.",
     sub: "Lo que hoy haces en libretas, papeles o Excel, lo convertimos en sistemas digitales que todo tu equipo usa. ¿No sabes qué se puede hacer? Cuéntanos de tu negocio y te mostramos cómo.",
-    cta: "Escríbenos por WhatsApp",
+    cta: "Agenda una demo",
     heroCta: "Cuéntanos de tu negocio",
     second: "Ver casos",
         demoEyebrow: "Demo · datos de ejemplo",
@@ -37,7 +37,11 @@ const C = {
       ["03", "CRM y agente de ventas con IA", "Contesta en WhatsApp y Messenger y guarda cada contacto."],
     ],
     mini: [["Lotes", "Recepción → Embarque"], ["Inventario", "En tiempo real"], ["Pedidos", "Por cliente"], ["Finanzas", "Por lote"]],
-    allSolutions: "Ver las cinco soluciones",
+    allSolutions: "Ver todos los servicios",
+    pillars: [["A la medida", "Se construye sobre cómo ya trabaja tu equipo."], ["Un solo sistema", "Inventario, ventas y clientes en el mismo lugar."], ["Te acompañamos", "Instalamos, capacitamos y damos soporte."]],
+    diffH: "Lo que nos hace distintos",
+    diff: [["Primero vamos a tu negocio", "Vemos cómo trabajas hoy, en tu planta u oficina, antes de proponer nada."], ["Un sistema, no cinco herramientas", "Lo que hoy vive en libretas, Excel y WhatsApp queda en un solo lugar."], ["Hecho para tu giro", "Pesqueras, yardas de autos, clubes, talleres: cada sistema se arma para ese negocio."], ["Tu equipo lo usa desde el día uno", "Capacitamos a quien lo va a usar y lo ajustamos con lo que vemos."], ["Seguimos contigo", "Después de entregar, un plan mensual con soporte, respaldos y cambios."]],
+    closeStart: "Empieza ahora",
     caseEyebrow: "Caso destacado",
     caseH: "PROPESA sigue cada lote de langosta, de la recepción al embarque.",
     caseP: "Exportadora de langosta roja viva en Ensenada. Su equipo usa nuestra app en tablets y computadoras todos los días.",
@@ -55,15 +59,15 @@ const C = {
     localP: "Visitamos tu planta o tu oficina para ver cómo trabajas antes de construir. Si algo falla, nos escribes y te contestamos.",
     localList: ["Vamos a tu planta o a tu oficina.", "Hablamos tu idioma y conocemos la región.", "Lo que acordamos, va por escrito."],
     closeH: "Evolucionemos los sistemas de tu negocio.",
-    closeP: "Cuéntanos cómo trabajas hoy. Una conversación por WhatsApp basta para empezar.",
+    closeP: "Agenda una demo y te enseñamos cómo se vería tu negocio sin papel.",
   },
   en: {
     title: "Take the paper out of your business | BSS",
-    description: "We turn your notebooks, paper and spreadsheets into digital systems.",
+    description: "Custom software to leave paper behind: apps, AI CRM and automation.",
     eyebrow: "Modern processes for traditional businesses",
     h1: "Take the paper out of your business.",
     sub: "What you track today in notebooks, paperwork or spreadsheets, we turn into digital systems your whole team uses. Not sure what's possible? Tell us about your business and we'll show you how.",
-    cta: "Message us on WhatsApp",
+    cta: "Book a demo",
     heroCta: "Tell us about your business",
     second: "See our work",
         demoEyebrow: "Demo · sample data",
@@ -90,7 +94,11 @@ const C = {
       ["03", "CRM and AI sales agent", "Answers on WhatsApp and Messenger and keeps a record of every lead."],
     ],
     mini: [["Lots", "Intake → Shipment"], ["Inventory", "Real time"], ["Orders", "By client"], ["Finances", "By lot"]],
-    allSolutions: "See all five solutions",
+    allSolutions: "See all services",
+    pillars: [["Custom built", "Built around how your team already works."], ["One system", "Inventory, sales and customers in one place."], ["We stay with you", "We install, train and support."]],
+    diffH: "What makes us different",
+    diff: [["We visit your business first", "We see how you work today, at your plant or office, before proposing anything."], ["One system, not five tools", "What lives in notebooks, spreadsheets and WhatsApp today ends up in one place."], ["Built for your industry", "Seafood plants, car lots, clubs, shops: each system is shaped for that business."], ["Your team uses it from day one", "We train the people who will use it and adjust it from what we see."], ["We stay with you", "After delivery, a monthly plan with support, backups and changes."]],
+    closeStart: "Get started",
     caseEyebrow: "Featured case",
     caseH: "PROPESA tracks every lobster lot, from intake to shipment.",
     caseP: "A live red lobster exporter in Ensenada. Their team uses our app every day on tablets and computers.",
@@ -108,7 +116,7 @@ const C = {
     localP: "We visit your plant or office to see how you work before we build anything. If something breaks, message us and we answer.",
     localList: ["We come to your plant or office.", "We work in English and Spanish, on both sides of the border.", "What we agree goes in writing."],
     closeH: "Let's bring your business systems up to date.",
-    closeP: "Tell us how you work today. One WhatsApp conversation is enough to start.",
+    closeP: "Book a demo and we'll show you what your business looks like without paper.",
   },
 };
 
@@ -118,6 +126,10 @@ export function home(lang) {
   const es = lang === "es";
   const body = `
 ${heroSection(lang)}
+
+<section class="pillars" aria-label="${es ? "Lo que obtienes" : "What you get"}">
+  <ul class="wrap pillars-list">${c.pillars.map((p) => `<li><b>${p[0]}</b><span>${p[1]}</span></li>`).join("")}</ul>
+</section>
 
 ${crmDemo(lang)}
 
@@ -129,7 +141,7 @@ ${ideasForm(lang)}
     <div class="offers">
       ${c.offers.map((o) => `<article class="offer reveal"><h3>${o[1]}</h3><p>${o[2]}</p></article>`).join("")}
     </div>
-    <p class="reveal" style="margin-top:clamp(2.5rem,6vw,3.5rem)"><a class="link-arrow" href="${ROUTES.solutions[lang]}">${c.allSolutions}</a></p>
+    <p class="reveal" style="margin-top:clamp(2.5rem,6vw,3.5rem)"><a class="link-arrow" href="${ROUTES.services[lang]}">${c.allSolutions}</a></p>
   </div>
 </section>
 
@@ -137,17 +149,14 @@ ${ideasForm(lang)}
   <div class="wrap narrow reveal">
     <h2 id="pf-h">${es ? "Negocios que ya dejaron el papel." : "Businesses that already left paper behind."}</h2>
     <p class="lead" style="margin-top:1.5rem">${es ? "Una exportadora de langosta, una yarda de autos, un club deportivo. Mira qué tenían antes y qué cambió." : "A lobster exporter, a car lot, a sports club. See what they had before and what changed."}</p>
-    <a class="link-arrow" href="${ROUTES.portfolio[lang]}">${es ? "Ver el portafolio" : "See the portfolio"}</a>
+    <a class="link-arrow" href="${ROUTES.portfolio[lang]}">${es ? "Ver las soluciones" : "See the solutions"}</a>
   </div>
 </section>
 
-<section class="section" aria-labelledby="local-h">
-  <div class="wrap local">
-    <div class="reveal">
-      <h2 id="local-h">${c.localH}</h2>
-      <p class="lead" style="margin-top:1.5rem">${c.localP}</p>
-    </div>
-    <ul class="local-list reveal">${c.localList.map((x) => `<li>${x}</li>`).join("")}</ul>
+<section class="section" aria-labelledby="diff-h">
+  <div class="wrap diff">
+    <h2 id="diff-h" class="reveal">${c.diffH}</h2>
+    <ol class="diff-list reveal">${c.diff.map((d) => `<li><h3>${d[0]}</h3><p>${d[1]}</p></li>`).join("")}</ol>
   </div>
 </section>
 
@@ -155,7 +164,7 @@ ${ideasForm(lang)}
   <div class="wrap reveal">
     <h2 id="close-h">${c.closeH}</h2>
     <p class="lead">${c.closeP}</p>
-    ${btn(wa(lang), c.cta)}
+    <div class="close-actions">${btn(wa(lang), c.cta)}<a class="link-arrow" href="#ideas">${c.closeStart}</a></div>
   </div>
 </section>`;
   return { key: "home", title: c.title, description: c.description, body, css: ["/assets/css/hero.css", "/assets/css/crm.css"], js: ["/assets/js/hero.js", "/assets/js/crm.js"] };

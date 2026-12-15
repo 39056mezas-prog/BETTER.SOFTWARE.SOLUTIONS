@@ -24,9 +24,9 @@
     greet: "Hi! I'm Papelito, the sheet of paper that went digital. I help businesses get paper out of their operation. What would you like to know?",
     q: { what: "What can you do for my business?", price: "How much does it cost?", ex: "See examples", how: "How do you work?", lead: "I want a proposal", wa: "Talk on WhatsApp" },
     a: {
-      what: "We build custom process apps (inventory, orders, lots, shipments), a CRM with an AI virtual receptionist on WhatsApp and Messenger, websites (also in 3D), an online store or export catalog, and brand design. It works on tablet, phone and computer. First we learn how you operate, then we build. <a href=\"/en/solutions/\">See solutions</a>",
+      what: "We build custom process apps (inventory, orders, lots, shipments), a CRM with an AI virtual receptionist on WhatsApp and Messenger, websites (also in 3D), an online store or export catalog, and brand design. It works on tablet, phone and computer. First we learn how you operate, then we build. <a href=\"/en/services/\">See services</a>",
       price: "It depends on the project. We don't have list prices: first we understand your business, then we send you a written proposal with what we'll build, in what order and what it costs.",
-      ex: "Our portfolio shows what each business did by hand, what we built and how they work today. <a href=\"/en/portfolio/\">Open the portfolio</a>",
+      ex: "Our solutions page shows what each business did by hand, what we built and how they work today. <a href=\"/en/solutions/\">See solutions</a>",
       how: "Four steps: 1. We talk about your operation. 2. We send a written proposal. 3. We build and show you progress often. 4. We train your team and stay with you. After delivery, the monthly plan covers hosting and domain, security updates and backups, small changes every month and support on WhatsApp."
     },
     more: "Anything else?",
@@ -56,9 +56,9 @@
     greet: "¡Hola! Soy Papelito, la hoja de papel que se volvió digital. Ayudo a los negocios a sacar el papel de su operación. ¿Qué te gustaría saber?",
     q: { what: "¿Qué pueden hacer por mi negocio?", price: "¿Cuánto cuesta?", ex: "Ver ejemplos", how: "¿Cómo trabajan?", lead: "Quiero una propuesta", wa: "Hablar por WhatsApp" },
     a: {
-      what: "Hacemos apps de procesos a la medida (inventario, pedidos, lotes, embarques), CRM con recepcionista virtual con IA en WhatsApp y Messenger, sitios web (también en 3D), tienda en línea o catálogo de exportación y diseño de marca. Funciona en tablet, celular y computadora. Primero entendemos tu operación, después construimos. <a href=\"/soluciones/\">Ver soluciones</a>",
+      what: "Hacemos apps de procesos a la medida (inventario, pedidos, lotes, embarques), CRM con recepcionista virtual con IA en WhatsApp y Messenger, sitios web (también en 3D), tienda en línea o catálogo de exportación y diseño de marca. Funciona en tablet, celular y computadora. Primero entendemos tu operación, después construimos. <a href=\"/servicios/\">Ver servicios</a>",
       price: "Depende del proyecto. No manejamos precios de lista: primero entendemos tu negocio y luego te mandamos una propuesta por escrito con qué vamos a construir, en qué orden y cuánto cuesta.",
-      ex: "En el portafolio ves lo que cada negocio hacía a mano, lo que construimos y cómo trabaja hoy. <a href=\"/portafolio/\">Abrir el portafolio</a>",
+      ex: "En Soluciones ves lo que cada negocio hacía a mano, lo que construimos y cómo trabaja hoy. <a href=\"/soluciones/\">Ver soluciones</a>",
       how: "Cuatro pasos: 1. Platicamos de tu operación. 2. Te mandamos una propuesta por escrito. 3. Construimos y te enseñamos avances seguido. 4. Capacitamos a tu equipo y seguimos contigo. Después de entregar, el plan mensual incluye hosting y dominio, actualizaciones de seguridad y respaldos, cambios pequeños cada mes y atención por WhatsApp."
     },
     more: "¿Algo más?",
