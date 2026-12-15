@@ -41,6 +41,26 @@ const NAV = {
   en: [["portfolio", "Solutions"], ["process", "How we work"], ["contact", "Contact"]],
 };
 
+// Services listed in the Solutions dropdown: [anchor on the Solutions page, name, one line]
+const SERVICES = {
+  es: [
+    ["pesquera", "Apps para tus procesos", "Inventario, lotes, pedidos y embarques"],
+    ["autos", "CRM y agente de ventas con IA", "WhatsApp y Messenger a cualquier hora"],
+    ["club", "Reservas, tienda y catálogo", "Tus clientes reservan o compran solos"],
+    ["robot", "Automatización a la medida", "Clasificar por peso y tamaño"],
+    ["ejemplos", "Pedidos y citas en línea", "Restaurantes, consultorios y servicios"],
+    ["marcas", "Sitio web y marca", "Un sitio claro y una imagen seria"],
+  ],
+  en: [
+    ["pesquera", "Process apps", "Inventory, lots, orders and shipments"],
+    ["autos", "CRM and AI sales agent", "WhatsApp and Messenger at any hour"],
+    ["club", "Booking, store and catalog", "Customers book or buy on their own"],
+    ["robot", "Custom automation", "Sorting by weight and size"],
+    ["ejemplos", "Online orders and appointments", "Restaurants, clinics and services"],
+    ["marcas", "Website and brand", "A clear site and a serious look"],
+  ],
+};
+
 const T = {
   es: {
     cta: "Agenda una demo", start: "Empieza ahora", skip: "Saltar al contenido", menu: "Menú", home: "Inicio",
@@ -87,11 +107,18 @@ export function layout({ lang, key, title, description, body, schema = [], noind
   const other = lang === "es" ? "en" : "es";
   const path = ROUTES[key][lang];
   const canonical = SITE + path;
+  const sol = ROUTES.portfolio[lang];
   const navItems = NAV[lang]
-    .map(([k, label]) => `<li><a href="${ROUTES[k][lang]}"${k === key ? ' aria-current="page"' : ""}>${label}</a></li>`)
+    .map(([k, label]) => {
+      const cur = k === key ? ' aria-current="page"' : "";
+      if (k !== "portfolio") return `<li><a href="${ROUTES[k][lang]}"${cur}>${label}</a></li>`;
+      return `<li class="has-dd"><a href="${sol}"${cur}>${label}</a><button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-sol" aria-label="${lang === "es" ? "Ver servicios" : "Show services"}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="dd" id="dd-sol"><ul>${SERVICES[lang].map(([id, n, d]) => `<li><a href="${sol}#${id}"><b>${n}</b><span>${d}</span></a></li>`).join("")}</ul></div></li>`;
+    })
     .join("");
   const mobileItems = [["home", t.home], ...NAV[lang]]
-    .map(([k, label]) => `<a href="${ROUTES[k][lang]}"${k === key ? ' aria-current="page"' : ""}>${label}</a>`)
+    .map(([k, label]) => `<a href="${ROUTES[k][lang]}"${k === key ? ' aria-current="page"' : ""}>${label}</a>` +
+      (k === "portfolio" ? `<div class="mm-sub">${SERVICES[lang].map(([id, n]) => `<a href="${sol}#${id}">${n}</a>`).join("")}</div>` : ""))
     .join("");
 
   const org = {

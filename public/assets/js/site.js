@@ -21,6 +21,16 @@
     menu.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
   }
 
+  // Solutions dropdown: hover opens it on desktop (CSS); the chevron button opens it for keyboard and touch.
+  document.querySelectorAll(".has-dd").forEach(function (li) {
+    var b = li.querySelector(".dd-btn");
+    var set = function (o) { li.classList.toggle("open", o); b.setAttribute("aria-expanded", String(o)); };
+    b.addEventListener("click", function (e) { e.stopPropagation(); set(!li.classList.contains("open")); });
+    li.addEventListener("keydown", function (e) { if (e.key === "Escape" && li.classList.contains("open")) { set(false); b.focus(); } });
+    li.addEventListener("focusout", function (e) { if (!li.contains(e.relatedTarget)) set(false); });
+    document.addEventListener("click", function (e) { if (!li.contains(e.target)) set(false); });
+  });
+
   // Scroll reveals (IntersectionObserver, no scroll listeners)
   var els = document.querySelectorAll(".reveal");
   if (reduce || !("IntersectionObserver" in window)) {

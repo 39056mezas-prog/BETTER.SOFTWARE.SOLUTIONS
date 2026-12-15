@@ -717,3 +717,26 @@ img.plate { background: #0d0d0f; padding: 0.55rem 1rem; border-radius: 0.75rem; 
 .foot-chat, .as-link { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
 .foot-chat { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.35); }
 .foot-chat:hover { text-decoration-color: currentColor; }
+
+/* Solutions dropdown */
+.has-dd { position: relative; display: flex; align-items: center; }
+.has-dd > a { padding-right: 0.35rem; }
+.dd-btn { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-left: -0.15rem; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; }
+.dd-btn svg { width: 12px; height: 12px; transition: transform 0.3s var(--ease); }
+.dd-btn:hover { background: var(--paper); }
+.dd { position: absolute; top: calc(100% + 0.6rem); left: -0.5rem; width: 21rem; padding: 0.5rem; background: var(--white); border-radius: 18px;
+  box-shadow: 0 0 0 1px var(--line), 0 24px 50px -24px rgba(20, 19, 18, 0.35);
+  opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0.25s; }
+.dd::before { content: ""; position: absolute; left: 0; right: 0; top: -0.7rem; height: 0.7rem; } /* hover bridge */
+.dd ul { list-style: none; margin: 0; padding: 0; }
+.nav-links .dd a { display: grid; gap: 0.1rem; min-height: 0; padding: 0.6rem 0.8rem; border-radius: 12px; font-size: 0.9rem; }
+.dd b { font-weight: 600; }
+.dd span { font-size: 0.8rem; color: var(--text-gray); }
+.has-dd.open .dd, .has-dd:focus-within .dd { opacity: 1; visibility: visible; transform: none; }
+.has-dd.open .dd-btn svg { transform: rotate(180deg); }
+@media (hover: hover) { .has-dd:hover .dd { opacity: 1; visibility: visible; transform: none; } .has-dd:hover .dd-btn svg { transform: rotate(180deg); } }
+@media (prefers-reduced-motion: reduce) { .dd, .dd-btn svg { transition: none; } }
+
+/* Mobile menu: services under Soluciones */
+.mm-sub { display: grid; gap: 0; padding: 0 0 0.6rem 0.9rem; border-left: 1.5px solid var(--line); margin: 0 0 0.4rem 0.2rem; }
+.mobile-menu .mm-sub a { font-family: var(--font); font-size: 1rem; font-weight: 500; letter-spacing: 0; min-height: 40px; color: var(--text-gray); }
